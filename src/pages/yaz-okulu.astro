@@ -1,0 +1,75 @@
+---
+import ProgramPage from '@/components/ProgramPage.astro';
+
+const faqs = [
+  {
+    q: 'Yaz okulu ne zaman başlıyor?',
+    a: '2026 yaz dönemi 6 Temmuz – 28 Ağustos tarihleri arasındaydı. Yeni dönemin tarihleri belli olunca ana sayfadaki Duyurular bölümünde paylaşılıyor.',
+  },
+  {
+    q: 'Yarım gün seçilebiliyor mu?',
+    a: 'Evet. Tam gün 09.00–17.00, yarım gün ise 09.00–13.00 ya da 13.30–17.00 saatleri arasında.',
+  },
+  {
+    q: 'Yemek veriliyor mu?',
+    a: 'Öğle yemeği ve ara öğün programa dahil.',
+  },
+  {
+    q: 'Hangi dersler var?',
+    a: 'Türkçe, matematik, fen bilimleri, sosyal bilgiler ve İngilizce. Bunlara ek olarak İngilizce konuşma pratiği, akıl ve zeka oyunları, dikkat çalışmaları, resim ve yüzme var.',
+  },
+];
+---
+
+<ProgramPage
+  path="/yaz-okulu/"
+  title="Yaz Okulu Konyaaltı | Çoklu Zeka Akademi Yaz Kursu"
+  description="Konyaaltı'nda yaz okulu: akademik dersler, İngilizce konuşma, akıl ve zeka oyunları, resim ve yüzme. Tam gün veya yarım gün, öğle yemeği ve ara öğün dahil."
+  crumb="Yaz Okulu"
+  eyebrow="Temmuz – Ağustos"
+  heading="Konyaaltı'nda yaz okulu"
+  lead="Yaz tatilinde çocuklar akademik derslerin yanında İngilizce konuşma, akıl ve zeka oyunları, resim ve yüzmeye katılıyor. Tam gün ya da yarım gün seçilebiliyor; öğle yemeği ve ara öğün dahil."
+  facts={[
+    { value: '09.00–17.00', label: 'tam gün' },
+    { value: 'Yarım gün', label: 'sabah ya da öğleden sonra' },
+    { value: 'Yemek', label: 'öğle yemeği ve ara öğün' },
+    { value: 'Yüzme', label: 've resim etkinlikleri' },
+  ]}
+  reviewAuthors={['Merve Arıcı', 'Fadime Fadime', 'Pelin Şilan KAPAR', 'Selen Hoşaf']}
+  faqs={faqs}
+  whatsappText="Merhaba, yaz okulu hakkında bilgi almak istiyorum."
+>
+  <h2>Yaz okulunda neler var?</h2>
+  <ul>
+    <li><strong>Akademik dersler.</strong> Türkçe, matematik, fen bilimleri, sosyal bilgiler ve İngilizce.</li>
+    <li><strong>İngilizce konuşma pratiği.</strong> Speaking çalışmalarıyla öğrenilen İngilizce konuşurken kullanılıyor.</li>
+    <li><strong>Akıl ve zeka oyunları.</strong> Düşünme ve problem çözme becerisi oyunla çalışılıyor.</li>
+    <li><strong>Dikkat, algılama ve odaklama çalışmaları.</strong> Zihinsel becerileri destekliyor.</li>
+    <li><strong>Resim.</strong> Çocuklar hayal güçlerini kâğıda döküyor.</li>
+    <li><strong>Yüzme etkinlikleri.</strong></li>
+  </ul>
+
+  <h2>Saatler</h2>
+  <table>
+    <thead>
+      <tr><th>Seçenek</th><th>Saat</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Tam gün</td><td>09.00 – 17.00</td></tr>
+      <tr><td>Yarım gün (sabah)</td><td>09.00 – 13.00</td></tr>
+      <tr><td>Yarım gün (öğleden sonra)</td><td>13.30 – 17.00</td></tr>
+    </tbody>
+  </table>
+  <p>Öğle yemeği ve ara öğün tüm seçeneklerde dahil.</p>
+
+  <h2>Kayıt ve yer durumu</h2>
+  <p>
+    2026 yaz dönemi 6 Temmuz – 28 Ağustos tarihleri arasında yapıldı. Yeni dönemin tarihleri belli olunca
+    <a href="/#duyurular">Duyurular</a> bölümünde paylaşıyoruz. Yer durumunu sormak için 0545 393 07 30 numarasını
+    arayabilir ya da WhatsApp'tan yazabilirsiniz.
+  </p>
+  <p>
+    Okul döneminde ilkokul öğrencileri için <a href="/ilkokul-etut/">etüt</a>, ortaokul öğrencileri için
+    <a href="/okula-destek/">okula destek</a> programımız devam ediyor.
+  </p>
+</ProgramPage>

@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 // Canlı alan adı belli olunca SITE_URL ortam değişkeniyle verin (ör. https://cokluzekaakademi.com)
-const site = process.env.SITE_URL || 'https://cokluzekaakademi.pages.dev';
+const site = process.env.SITE_URL || 'https://cokluzekaakademi.com.tr';
 
 export default defineConfig({
   site,

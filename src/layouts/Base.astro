@@ -7,40 +7,83 @@ interface Props {
   description?: string;
   noindex?: boolean;
   image?: string;
+  /** Alt sayfalar için iz menüsü (BreadcrumbList) */
+  breadcrumbs?: { name: string; path: string }[];
+  /** Sayfaya özel ek yapılandırılmış veri */
+  schema?: Record<string, unknown>[];
 }
 
 const {
-  title = `${site.name} | Konyaaltı Etüt, Okula Destek ve LGS Kursu`,
+  title = `${site.name} | Konyaaltı Etüt Merkezi ve LGS Kursu`,
   description = site.description,
   noindex = false,
-  image = '/images/duyurular/tam-ogrenme.webp',
+  image = '/og.jpg',
+  breadcrumbs,
+  schema = [],
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL(image, Astro.site);
+const base = Astro.site ?? new URL(site.url);
+// Cloudflare dizin sayfalarını sondaki / ile sunar; kanonik adres de öyle olmalı
+const path = Astro.url.pathname === '/' || /\.[a-z0-9]+$/i.test(Astro.url.pathname) || Astro.url.pathname.endsWith('/')
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+const canonical = new URL(path, base);
+const ogImage = new URL(image, base);
+const orgId = new URL('/#kurum', base).toString();
 
-const jsonLd = {
-  '@context': 'https://schema.org',
+const organization = {
   '@type': ['EducationalOrganization', 'LocalBusiness'],
+  '@id': orgId,
   name: site.name,
-  alternateName: site.legalName,
+  legalName: site.legalName,
   description: site.description,
-  url: Astro.site?.toString(),
-  telephone: '+90 545 393 07 30',
-  image: ogImage.toString(),
-  logo: new URL('/favicon.svg', Astro.site).toString(),
+  url: base.toString(),
+  telephone: '+905453930730',
+  image: new URL('/og.jpg', base).toString(),
+  logo: new URL('/apple-touch-icon.png', base).toString(),
   address: {
     '@type': 'PostalAddress',
-    streetAddress: `${site.address.street} (Ülkü Fırın üstü)`,
+    streetAddress: site.address.street,
+    postalCode: site.address.postalCode,
     addressLocality: site.address.district,
     addressRegion: site.address.city,
     addressCountry: site.address.country,
   },
   geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
   hasMap: site.mapsUrl,
-  sameAs: [site.instagramUrl],
-  areaServed: 'Konyaaltı, Antalya',
+  sameAs: [site.instagramUrl, site.mapsUrl],
+  areaServed: [
+    { '@type': 'City', name: 'Konyaaltı' },
+    { '@type': 'City', name: 'Antalya' },
+  ],
 };
+
+const graph: Record<string, unknown>[] = [
+  organization,
+  {
+    '@type': 'WebSite',
+    '@id': new URL('/#site', base).toString(),
+    url: base.toString(),
+    name: site.name,
+    inLanguage: 'tr-TR',
+    publisher: { '@id': orgId },
+  },
+  ...(breadcrumbs?.length
+    ? [
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [{ name: 'Ana sayfa', path: '/' }, ...breadcrumbs].map((b, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: b.name,
+            item: new URL(b.path, base).toString(),
+          })),
+        },
+      ]
+    : []),
+  ...schema,
+];
+const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
 ---
 
 <!doctype html>
@@ -51,7 +94,9 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#1F4FD1" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
@@ -62,6 +107,9 @@ const jsonLd = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Çoklu Zeka Akademi, Konyaaltı" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <script is:inline>

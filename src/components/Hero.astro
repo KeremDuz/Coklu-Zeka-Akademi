@@ -8,7 +8,6 @@ const facts = [
   { value: '1–8.', unit: 'sınıf', label: 'İlkokul ve ortaokul', bg: 'bg-sky-soft' },
   { value: '6–10', unit: 'kişi', label: 'VIP sınıf mevcudu', bg: 'bg-sun-soft' },
   { value: '50', unit: 'deneme', label: 'LGS Deneme Kulübü', bg: 'bg-coral-soft' },
-  { value: 'Kat 3', unit: '', label: 'Ülkü Fırın üstü, Toros Mah.', bg: 'bg-leaf-soft' },
 ];
 ---
 
@@ -101,7 +100,7 @@ const facts = [
 
   <!-- hızlı bilgi şeridi -->
   <div class="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
-    <ul class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+    <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 [&>li:last-child]:col-span-2 sm:[&>li:last-child]:col-span-1">
       {
         facts.map((f) => (
           <li class:list={['sticker flex flex-col gap-0.5 !rounded-2xl px-4 py-3.5 sm:px-5', f.bg]}>

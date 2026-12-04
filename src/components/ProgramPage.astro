@@ -1,0 +1,169 @@
+---
+// Program sayfalarının ortak iskeleti: başlık, kısa bilgiler, içerik (slot), gerçek Google yorumları, SSS ve iletişim.
+import { ArrowRight, ChevronDown, Phone, Star } from 'lucide-react';
+import Base from '@/layouts/Base.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import QuickActions from './QuickActions.astro';
+import { GoogleG, WhatsAppIcon } from './BrandIcons';
+import { manualReviews } from '@/lib/reviews';
+import { programPages, site } from '@/config/site';
+
+interface Props {
+  path: string;
+  title: string;
+  description: string;
+  crumb: string;
+  eyebrow: string;
+  heading: string;
+  lead: string;
+  facts: { value: string; label: string }[];
+  /** Sayfada gösterilecek gerçek Google yorumlarının yazar adları */
+  reviewAuthors: string[];
+  faqs: { q: string; a: string }[];
+  whatsappText: string;
+}
+
+const { path, title, description, crumb, eyebrow, heading, lead, facts, reviewAuthors, faqs, whatsappText } = Astro.props;
+
+const reviews = reviewAuthors
+  .map((name) => manualReviews.find((r) => r.author_name === name))
+  .filter((r): r is (typeof manualReviews)[number] => Boolean(r));
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const others = programPages.filter((p) => p.href !== path);
+const tones = ['bg-sky-soft', 'bg-sun-soft', 'bg-coral-soft', 'bg-leaf-soft'];
+---
+
+<Base title={title} description={description} breadcrumbs={[{ name: crumb, path }]} schema={[faqSchema]}>
+  <Header />
+  <main id="icerik">
+    <section class="grid-paper border-b-2 border-ink">
+      <div class="mx-auto max-w-5xl px-4 pt-8 pb-14 sm:px-6 lg:px-8 lg:pt-10">
+        <nav aria-label="Konum" class="text-sm font-semibold text-muted">
+          <ol class="flex flex-wrap items-center gap-1.5">
+            <li><a href="/" class="underline underline-offset-2 hover:text-brand">Ana sayfa</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="text-ink">{crumb}</li>
+          </ol>
+        </nav>
+        <p class="eyebrow mt-6">{eyebrow}</p>
+        <h1 class="mt-4 text-[2.4rem] leading-[1.05] font-extrabold tracking-tight sm:text-6xl">{heading}</h1>
+        <p class="mt-5 max-w-3xl text-lg text-muted sm:text-xl">{lead}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={site.phoneHref} class="btn btn-primary !min-h-14 !px-6 !text-lg max-sm:w-full">
+            <Phone className="h-5 w-5" aria-hidden="true" /> {site.phoneDisplay}
+          </a>
+          <a href={site.whatsappHref(whatsappText)} target="_blank" rel="noopener" class="btn btn-whatsapp !min-h-14 !px-6 !text-lg max-sm:w-full">
+            <WhatsAppIcon className="h-5 w-5" /> WhatsApp'tan sorun
+          </a>
+        </div>
+        <ul class="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+          {
+            facts.map((f, i) => (
+              <li class:list={['sticker flex flex-col gap-1 !rounded-2xl px-4 py-3.5', tones[i % tones.length]]}>
+                <span class="font-display text-2xl leading-none font-extrabold sm:text-[1.7rem]">{f.value}</span>
+                <span class="text-sm font-semibold text-muted">{f.label}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <article class="prose-cza mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+      <slot />
+    </article>
+
+    {
+      reviews.length > 0 && (
+        <section class="border-y-2 border-ink bg-sky-soft py-16" aria-labelledby="veli-yorumlari">
+          <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+            <h2 id="veli-yorumlari" class="text-3xl font-extrabold sm:text-4xl">
+              Velilerin Google'daki yorumlarından
+            </h2>
+            <ul class="mt-8 grid gap-5 md:grid-cols-2">
+              {reviews.map((r) => (
+                <li class="sticker flex flex-col gap-3 p-6">
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="font-display text-lg font-bold">{r.author_name}</span>
+                    <GoogleG className="h-6 w-6" title="Google yorumu" />
+                  </div>
+                  <span class="inline-flex gap-0.5" role="img" aria-label={`5 üzerinden ${r.rating} yıldız`}>
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star className={`h-4 w-4 ${i < r.rating ? 'fill-sun' : 'fill-transparent opacity-30'}`} aria-hidden="true" />
+                    ))}
+                  </span>
+                  <blockquote class="text-[1.02rem] leading-relaxed">{r.text}</blockquote>
+                  {r.translated_from && <p class="text-sm text-muted">Google çevirisi ({r.translated_from})</p>}
+                </li>
+              ))}
+            </ul>
+            <a href="/#yorumlar" class="mt-6 inline-flex items-center gap-2 font-bold text-brand underline decoration-2 underline-offset-4">
+              Tüm yorumlar <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+        </section>
+      )
+    }
+
+    <section class="py-16" aria-labelledby="sss">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <h2 id="sss" class="text-3xl font-extrabold sm:text-4xl">Sık sorulanlar</h2>
+        <div class="mt-8 grid gap-4">
+          {
+            faqs.map((f) => (
+              <details class="sticker group !rounded-2xl open:bg-sun-soft">
+                <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-display text-lg font-bold [&::-webkit-details-marker]:hidden">
+                  {f.q}
+                  <ChevronDown className="h-5 w-5 shrink-0 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
+                </summary>
+                <p class="px-5 pb-5 text-muted">{f.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="border-t-2 border-ink bg-brand py-16 text-white">
+      <div class="mx-auto flex max-w-5xl flex-col gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+        <div>
+          <h2 class="text-3xl font-extrabold !text-white sm:text-4xl">Yer durumu ve ücret için arayın</h2>
+          <p class="mt-2 text-lg text-white/85">{site.address.line1}, {site.address.line2}</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href={site.phoneHref} class="btn btn-sun !min-h-14 !px-6 !text-lg">
+            <Phone className="h-5 w-5" aria-hidden="true" /> Hemen ara
+          </a>
+          <a href={site.whatsappHref(whatsappText)} target="_blank" rel="noopener" class="btn btn-whatsapp !min-h-14 !px-6 !text-lg">
+            <WhatsAppIcon className="h-5 w-5" /> WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="py-14" aria-labelledby="diger-programlar">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <h2 id="diger-programlar" class="text-2xl font-extrabold">Diğer programlarımız</h2>
+        <ul class="mt-6 grid gap-4 sm:grid-cols-3">
+          {
+            others.map((p) => (
+              <li>
+                <a href={p.href} class="sticker group flex h-full flex-col gap-1 !rounded-2xl p-5 transition-transform duration-200 hover:-translate-y-1">
+                  <span class="font-display text-xl font-extrabold group-hover:text-brand">{p.label}</span>
+                  <span class="text-sm text-muted">{p.short}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </nav>
+  </main>
+  <Footer />
+  <QuickActions />
+</Base>

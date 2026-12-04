@@ -1,0 +1,83 @@
+---
+import ProgramPage from '@/components/ProgramPage.astro';
+
+const faqs = [
+  {
+    q: 'LGS Deneme Kulübü’nde kaç deneme var?',
+    a: 'Kulüpte 50 deneme sınavı var. Bunların bir kısmı Türkiye geneli yayınların denemeleri, bir kısmı kurum içinde yapılan sınavlar.',
+  },
+  {
+    q: 'Deneme sonuçlarını veli nasıl öğreniyor?',
+    a: 'Her denemeden sonra sonuçlar ve öne çıkan eksik konular veli bilgilendirme sistemiyle veliye iletiliyor. Rehber öğretmenle görüşme de ayarlanabiliyor.',
+  },
+  {
+    q: 'Grup dersinde anlaşılmayan konu ne oluyor?',
+    a: 'Deneme ve konu testlerinde eksik çıkan konu için öğrenciye özel ders yapılıyor. Konu oturduktan sonra yeniden ölçülüyor.',
+  },
+  {
+    q: 'Kayıt için ne yapmam gerekiyor?',
+    a: '0545 393 07 30 numarasını arayabilir ya da WhatsApp’tan yazabilirsiniz. Kurumu görmek isterseniz önceden randevu almanızı öneririz.',
+  },
+];
+---
+
+<ProgramPage
+  path="/lgs-hazirlik/"
+  title="LGS Hazırlık Kursu Konyaaltı | Çoklu Zeka Akademi"
+  description="Konyaaltı'nda 8. sınıflar için LGS hazırlık: konu anlatımı, eksik konuya birebir ders ve 50 denemelik LGS Deneme Kulübü. Bilgi için 0545 393 07 30."
+  crumb="LGS Hazırlık"
+  eyebrow="8. sınıf · LGS"
+  heading="Konyaaltı'nda LGS hazırlık"
+  lead="8. sınıf öğrencileriyle LGS'ye konu konu hazırlanıyoruz. Bir konu oturmadan sonrakine geçmiyoruz; denemede çıkan eksik, birebir derste kapanıyor."
+  facts={[
+    { value: '50', label: 'deneme sınavı' },
+    { value: 'Türkiye geneli', label: 've kurum içi sınavlar' },
+    { value: 'Birebir', label: 'eksik konu dersi' },
+    { value: 'Düzenli', label: 'veli bilgilendirme' },
+  ]}
+  reviewAuthors={['zahida osmanova', 'emel argunhan arık', 'İsmail Alpay', 'Ferhat Cabar']}
+  faqs={faqs}
+  whatsappText="Merhaba, LGS hazırlık programı hakkında bilgi almak istiyorum."
+>
+  <h2>Program nasıl ilerliyor?</h2>
+  <p>
+    LGS'de puanı belirleyen şey, öğrencinin her konuyu gerçekten öğrenip öğrenmediği. Bu yüzden derslerimizi tam öğrenme
+    modeline göre kuruyoruz: konu anlatılıyor, ölçülüyor, eksik kalan kısım tamamlanmadan bir sonraki konuya geçilmiyor.
+  </p>
+  <ol>
+    <li>
+      <strong>Konu anlatımı ve soru çözümü.</strong> Grup dersinde konu anlatılıyor, ardından LGS'deki yeni nesil soru
+      tipleriyle pekiştiriliyor.
+    </li>
+    <li>
+      <strong>Deneme ve konu testi.</strong> Düzenli denemeler hangi kazanımın oturmadığını gösteriyor. Yanlışlar konu konu
+      ayrılıyor.
+    </li>
+    <li>
+      <strong>Birebir tamamlama.</strong> Eksik çıkan konu için öğrenciye özel ders yapılıyor. Konu yeniden ölçülüyor.
+    </li>
+    <li>
+      <strong>Rehberlik ve veli bilgilendirme.</strong> Gelişim veliyle paylaşılıyor, rehberlik görüşmesinde bir sonraki adım
+      planlanıyor.
+    </li>
+  </ol>
+
+  <h2>LGS Deneme Kulübü</h2>
+  <p>
+    Sınav günü heyecanı, çok deneme çözmüş öğrencide daha az oluyor. Deneme Kulübü'nde öğrenciler LGS'ye kadar 50 deneme
+    sınavına giriyor ve her sınavdan sonra nerede puan kaybettiklerini görüyor.
+  </p>
+  <ul>
+    <li>50 deneme sınavı</li>
+    <li>Türkiye geneli yayınların denemeleri ve kurum içi sınavlar</li>
+    <li>Her denemeden sonra konu bazında gelişim takibi</li>
+    <li>Sonuçların veli bilgilendirme sistemiyle veliye iletilmesi</li>
+  </ul>
+
+  <h2>Kimler için?</h2>
+  <p>
+    Program 8. sınıf öğrencileri için. Hazırlığa 7. sınıfta başlamak isteyenler <a href="/okula-destek/">5, 6 ve 7. sınıf
+    okula destek</a> programıyla eksiklerini daha erken kapatabilir. Kurumumuz Konyaaltı Toros Mahallesi'nde, Atatürk
+    Bulvarı üzerinde, Ülkü Fırın'ın üstünde.
+  </p>
+</ProgramPage>

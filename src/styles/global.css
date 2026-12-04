@@ -83,7 +83,7 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
-    /* Yorum şeridi istek üzerine her durumda kayar; Durdur butonu ve üstüne gelince durma var */
+    /* Yorum şeridi istek üzerine her durumda kayar; üstüne gelince durur */
     .marquee > ul {
       animation-duration: var(--marquee-duration, 60s) !important;
       animation-iteration-count: infinite !important;
@@ -137,11 +137,62 @@
     letter-spacing: -0.01em;
   }
 
-  /* Yorum şeridi: üzerine gelince, klavyeyle odaklanınca veya Durdur'a basınca durur */
+  /* Yorum şeridi: üzerine gelince ya da klavyeyle odaklanınca durur */
   .marquee:hover > ul,
-  .marquee:focus-within > ul,
-  .marquee[data-paused='true'] > ul {
+  .marquee:focus-within > ul {
     animation-play-state: paused;
+  }
+
+  /* Program sayfalarındaki metin alanı */
+  .prose-cza {
+    @apply text-[1.08rem] leading-[1.75] text-ink;
+  }
+  .prose-cza h2 {
+    @apply mt-12 mb-4 text-3xl font-extrabold first:mt-0 sm:text-[2.1rem];
+  }
+  .prose-cza h3 {
+    @apply mt-8 mb-2 text-xl font-extrabold;
+  }
+  .prose-cza p {
+    @apply mb-4 text-ink/85;
+  }
+  .prose-cza ul {
+    @apply mb-6 grid gap-2.5;
+  }
+  .prose-cza ul > li {
+    @apply relative pl-8;
+  }
+  .prose-cza ul > li::before {
+    content: '';
+    @apply absolute top-[0.55em] left-1 h-3.5 w-3.5 rounded-[4px] border-2 border-ink bg-sun;
+  }
+  .prose-cza ol {
+    @apply mb-6 grid gap-4;
+    counter-reset: adim;
+  }
+  .prose-cza ol > li {
+    @apply relative pl-12;
+    counter-increment: adim;
+  }
+  .prose-cza ol > li::before {
+    content: counter(adim);
+    @apply absolute top-0 left-0 grid h-8 w-8 place-items-center rounded-full border-2 border-ink bg-sun font-display text-base font-extrabold;
+  }
+  .prose-cza strong {
+    @apply font-extrabold text-ink;
+  }
+  .prose-cza a {
+    @apply font-bold text-brand underline decoration-2 underline-offset-4;
+  }
+  .prose-cza table {
+    @apply mb-6 w-full overflow-hidden rounded-2xl border-2 border-ink text-left;
+  }
+  .prose-cza th,
+  .prose-cza td {
+    @apply border-b-2 border-ink/10 px-4 py-3;
+  }
+  .prose-cza th {
+    @apply bg-sun-soft font-display font-bold;
   }
 
   /* Kareli defter dokusu */

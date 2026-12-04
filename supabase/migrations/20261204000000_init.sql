@@ -162,6 +162,16 @@ drop trigger if exists teachers_touch on public.teachers;
 create trigger teachers_touch before update on public.teachers
   for each row execute function public.touch_updated_at();
 
+-- ───────── API yetkileri ─────────
+-- "Grant API access to new tables automatically" kapalı açılan projelerde de çalışsın diye açıkça verilir.
+-- Satır düzeyinde kimin neyi göreceğini yukarıdaki RLS politikaları belirler.
+grant usage on schema public to anon, authenticated, service_role;
+grant select on public.announcements, public.teachers, public.google_reviews, public.site_settings to anon, authenticated;
+grant insert, update, delete on public.announcements, public.teachers to authenticated;
+grant select, update, delete on public.contact_messages to authenticated;
+grant update (is_hidden) on public.google_reviews to authenticated;
+grant all on all tables in schema public to service_role;
+
 -- ───────── Realtime: sitede anında güncelleme ─────────
 alter publication supabase_realtime add table public.google_reviews;
 alter publication supabase_realtime add table public.announcements;

@@ -2,13 +2,13 @@
 import { MapPin, Phone } from 'lucide-react';
 import Logo from './Logo.astro';
 import { InstagramIcon, WhatsAppIcon } from './BrandIcons';
-import { nav, site } from '@/config/site';
+import { nav, programPages, site } from '@/config/site';
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="bg-ink pt-16 pb-28 text-white sm:pb-12">
-  <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 md:grid-cols-[1.3fr_1fr_1fr] lg:px-8">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:px-8">
     <div>
       <Logo invert />
       <p class="mt-4 max-w-sm text-white/75">{site.description}</p>
@@ -40,6 +40,21 @@ const year = new Date().getFullYear();
       </ul>
     </nav>
 
+    <nav aria-label="Programlar">
+      <h2 class="font-display text-lg font-bold !text-white">Programlar</h2>
+      <ul class="mt-3 grid gap-2">
+        {
+          programPages.map((p) => (
+            <li>
+              <a href={p.href} class="text-white/75 hover:text-sun">
+                {p.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
     <div>
       <h2 class="font-display text-lg font-bold !text-white">Adres</h2>
       <p class="mt-3 flex gap-2 text-white/75">
@@ -53,8 +68,8 @@ const year = new Date().getFullYear();
   <div class="mx-auto mt-12 flex max-w-7xl flex-col gap-3 border-t border-white/15 px-4 pt-6 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
     <p>© {year} {site.legalName}</p>
     <p class="flex gap-4">
-      <a href="/kvkk" class="hover:text-white">KVKK Aydınlatma Metni</a>
-      <a href="/yonetim" class="hover:text-white" rel="nofollow">Yönetim</a>
+      <a href="/kvkk/" class="hover:text-white">KVKK Aydınlatma Metni</a>
+      <a href="/yonetim/" class="hover:text-white" rel="nofollow">Yönetim</a>
     </p>
   </div>
 </footer>

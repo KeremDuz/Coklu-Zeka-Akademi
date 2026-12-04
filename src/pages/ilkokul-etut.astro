@@ -1,0 +1,61 @@
+---
+import ProgramPage from '@/components/ProgramPage.astro';
+
+const faqs = [
+  {
+    q: 'Hangi sınıflar katılabiliyor?',
+    a: 'İlkokul 1, 2, 3 ve 4. sınıf öğrencileri.',
+  },
+  {
+    q: 'Ödevler etütte yapılıyor mu?',
+    a: 'Evet. Öğrenci okul ödevlerini öğretmen yanında yapıyor; takıldığı yerde hemen yardım alıyor.',
+  },
+  {
+    q: 'Ödev dışında neler yapılıyor?',
+    a: 'Konu tekrarının yanında akıl ve zeka oyunları ile dikkat, algılama ve odaklama çalışmaları yapılıyor.',
+  },
+  {
+    q: 'Gün ve saatleri nasıl öğrenebilirim?',
+    a: 'Gün ve saatler için 0545 393 07 30 numarasını arayabilir ya da WhatsApp’tan yazabilirsiniz.',
+  },
+];
+---
+
+<ProgramPage
+  path="/ilkokul-etut/"
+  title="İlkokul Etüt Merkezi Konyaaltı | Çoklu Zeka Akademi"
+  description="Konyaaltı'nda 1-4. sınıf öğrencileri için etüt: ödev takibi, okul konularının tekrarı, akıl ve zeka oyunları, dikkat çalışmaları. Toros Mah., Atatürk Bulvarı."
+  crumb="İlkokul Etüt"
+  eyebrow="1, 2, 3 ve 4. sınıf"
+  heading="Konyaaltı'nda ilkokul etüt"
+  lead="İlkokul öğrencileri okul ödevlerini öğretmen yanında yapıyor, gün içinde işlenen konuları tekrar ediyor. Akıl ve zeka oyunları da programın parçası."
+  facts={[
+    { value: '1–4.', label: 'sınıf öğrencileri' },
+    { value: 'Ödev', label: 'takibi ve konu tekrarı' },
+    { value: 'Akıl', label: 've zeka oyunları' },
+    { value: 'Dikkat', label: 'algılama ve odaklama' },
+  ]}
+  reviewAuthors={['H Kirazcı', 'mustafa gungor', 'Ali Topmulu', 'Sultan Zeyrek']}
+  faqs={faqs}
+  whatsappText="Merhaba, ilkokul etüt programı hakkında bilgi almak istiyorum."
+>
+  <h2>Etütte neler yapılıyor?</h2>
+  <p>
+    Öğrenci okul ödevlerini öğretmen yanında yapıyor. Takıldığı soruyu ertesi güne bırakmadan soruyor. Ödevin ardından
+    okulda işlenen konular tekrar ediliyor ve anlaşılmayan yer üzerinde duruluyor.
+  </p>
+
+  <h2>Neler kazanıyor?</h2>
+  <ul>
+    <li><strong>Ödev takibi.</strong> Ödevler etütte, öğretmen yanında yapılıyor.</li>
+    <li><strong>Konu tekrarı.</strong> Okulda anlaşılmayan konu etütte yeniden ele alınıyor.</li>
+    <li><strong>Akıl ve zeka oyunları.</strong> Düşünme becerisi oyunla çalışılıyor.</li>
+    <li><strong>Dikkat, algılama ve odaklama çalışmaları.</strong></li>
+  </ul>
+
+  <h2>Ortaokula geçerken</h2>
+  <p>
+    4. sınıfı bitiren öğrenciler <a href="/okula-destek/">5, 6 ve 7. sınıf okula destek</a> programıyla devam edebiliyor.
+    Yaz tatilinde ise <a href="/yaz-okulu/">yaz okulumuz</a> açık.
+  </p>
+</ProgramPage>

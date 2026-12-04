@@ -1,0 +1,68 @@
+---
+import ProgramPage from '@/components/ProgramPage.astro';
+
+const faqs = [
+  {
+    q: 'Sınıflar kaç kişilik?',
+    a: '5, 6 ve 7. sınıflar için VIP sınıflarımız 6, 8 ya da 10 kişilik. Kontenjan sınırlı olduğu için yer durumunu telefonla sormanızı öneririz.',
+  },
+  {
+    q: 'Deneme sınavı yapılıyor mu?',
+    a: 'Evet, her hafta deneme sınavı yapılıyor. Sonuçlar gelişim raporuna işleniyor.',
+  },
+  {
+    q: 'Çocuğum bir konuda geride kalırsa ne oluyor?',
+    a: 'Eksik kalan konular için özel ders desteği veriliyor. Konu tamamlanınca öğrenci yeniden ölçülüyor.',
+  },
+  {
+    q: 'Hangi dersler var?',
+    a: 'Okulda işlenen ana derslerin tekrarı yapılıyor. Ders programı sınıf seviyesine göre değiştiği için ayrıntıyı telefonda konuşmak daha doğru olur.',
+  },
+];
+---
+
+<ProgramPage
+  path="/okula-destek/"
+  title="Okula Destek Kursu Konyaaltı 5-7. Sınıf | Çoklu Zeka Akademi"
+  description="Konyaaltı'nda 5, 6 ve 7. sınıflar için okula destek: 6, 8 ya da 10 kişilik sınıflar, haftalık deneme sınavı, eksik konulara özel ders ve gelişim raporu."
+  crumb="Okula Destek"
+  eyebrow="5, 6 ve 7. sınıf"
+  heading="5, 6 ve 7. sınıflar için okula destek"
+  lead="Okulda işlenen konuları küçük sınıflarda tekrar ediyor, haftalık denemelerle eksikleri erkenden buluyoruz. Sınıflarımız 6, 8 ya da 10 kişilik."
+  facts={[
+    { value: '6 – 10', label: 'kişilik VIP sınıflar' },
+    { value: 'Haftalık', label: 'deneme sınavı' },
+    { value: 'Özel ders', label: 'eksik konular için' },
+    { value: 'Rapor', label: 'gelişim ve bireysel takip' },
+  ]}
+  reviewAuthors={['Semiha', 'Tuğba Topmulu', 'Tuğba Özcan', 'Melek Ebiri']}
+  faqs={faqs}
+  whatsappText="Merhaba, 5-7. sınıf okula destek programı hakkında bilgi almak istiyorum."
+>
+  <h2>Neden küçük sınıf?</h2>
+  <p>
+    Kalabalık bir sınıfta öğretmen, konuyu kaçıran öğrenciyi ancak sınav sonucunda fark eder. On kişiyi geçmeyen bir
+    sınıfta ise hangi öğrencinin nerede takıldığı ders sırasında görülüyor. Soru sormaya çekinen çocuk da küçük grupta daha
+    rahat konuşuyor.
+  </p>
+
+  <h2>Programda neler var?</h2>
+  <ul>
+    <li><strong>6, 8 ya da 10 kişilik VIP sınıflar.</strong> Sınıf mevcudu sınırlı tutuluyor.</li>
+    <li><strong>Haftalık deneme sınavları.</strong> Eksik konu, dönem sonunu beklemeden görülüyor.</li>
+    <li><strong>Eksik konulara özel ders.</strong> Grupta yetişemeyen konu birebir tamamlanıyor.</li>
+    <li><strong>Soru çözüm kampları.</strong> Konu bitince bol soru çözülerek pekiştiriliyor.</li>
+    <li><strong>Rehberlik ve motivasyon.</strong> Öğrenci birebir rehberlikle takip ediliyor.</li>
+    <li><strong>Gelişim raporları.</strong> Deneme sonuçları ve ilerleme veliyle düzenli paylaşılıyor.</li>
+  </ul>
+
+  <h2>Her öğrenci aynı yoldan öğrenmiyor</h2>
+  <p>
+    Kurumun adı buradan geliyor. Howard Gardner'ın Çoklu Zeka Kuramı'na göre çocukların öne çıkan zeka alanları farklı:
+    biri şemayla, biri anlatarak, biri deneyerek daha iyi öğreniyor. Grup derslerini ve birebir çalışmaları öğrencinin
+    öğrenme biçimine göre ayarlıyoruz.
+  </p>
+  <p>
+    8. sınıfa geçen öğrenciler aynı yöntemle <a href="/lgs-hazirlik/">LGS hazırlık</a> programına devam ediyor.
+  </p>
+</ProgramPage>

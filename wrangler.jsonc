@@ -1,10 +1,20 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "coklu-zeka-akademi",
+  // Kurumun Cloudflare hesabı (ikcokluzekaakademi@gmail.com)
+  "account_id": "aa22a82fdc162e7f67a9ae26e46e6cb6",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "observability": { "enabled": true },
   "upload_source_maps": true,
+
+  // Site yalnızca kendi alan adında yayınlanır; workers.dev adresi kapalı.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "cokluzekaakademi.com.tr", "custom_domain": true },
+    { "pattern": "www.cokluzekaakademi.com.tr", "custom_domain": true }
+  ],
 
   // Astro'nun ürettiği statik site. /api/* istekleri önce worker'a gider.
   "assets": {
@@ -19,12 +29,12 @@
   // Places API kullanılıyorsa worker bunu saatte bire düşürür (ücretsiz kota için).
   "triggers": { "crons": ["*/15 * * * *"] },
 
-  // Gizli olmayan ayarlar. Gizli anahtarlar `wrangler secret put` ile eklenir (README'ye bakın).
+  // Gizli olmayan ayarlar. Gizli olanlar (RESEND_API_KEY, SUPABASE_SERVICE_ROLE_KEY, CONTACT_TO_EMAIL)
+  // `wrangler secret put` ile eklenir (README'ye bakın).
   "vars": {
     "SITE_NAME": "Çoklu Zeka Akademi",
-    "CONTACT_TO_EMAIL": "",
     "CONTACT_FROM_EMAIL": "Çoklu Zeka Akademi <onboarding@resend.dev>",
-    "SUPABASE_URL": "",
+    "SUPABASE_URL": "https://hsjisbnsoraignbqfvjp.supabase.co",
     "GOOGLE_PLACE_ID": "",
     "GOOGLE_PLACE_QUERY": "Çoklu Zeka Akademi, Atatürk Blv., Konyaaltı, Antalya",
     "GBP_ACCOUNT_ID": "",

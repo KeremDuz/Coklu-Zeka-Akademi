@@ -1,5 +1,5 @@
 ---
-import { Backpack, BookOpen, Check, ClipboardCheck, GraduationCap, Sun, Target } from 'lucide-react';
+import { ArrowRight, Backpack, BookOpen, Check, ClipboardCheck, GraduationCap, Sun, Target } from 'lucide-react';
 import { WhatsAppIcon } from './BrandIcons';
 import { site } from '@/config/site';
 
@@ -8,6 +8,7 @@ const programs = [
     icon: Backpack,
     grade: '1–4. sınıf',
     title: 'İlkokul Etüt ve Okula Destek',
+    page: '/ilkokul-etut/',
     text: 'Okulda işlenen konuların tekrarı ve ödev takibi. Akıl ve zeka oyunlarıyla düşünme becerisi.',
     items: ['Okul derslerine destek', 'Akıl ve zeka oyunları', 'Dikkat, algılama ve odaklama çalışmaları'],
     tone: 'bg-sky-soft',
@@ -17,6 +18,7 @@ const programs = [
     icon: BookOpen,
     grade: '5, 6 ve 7. sınıf',
     title: 'VIP Sınıflarda Okula Destek',
+    page: '/okula-destek/',
     text: 'Sınırlı kontenjanlı küçük sınıflarda, öğretmen her öğrencinin eksiğini görebilir.',
     items: ['6, 8 ya da 10 kişilik sınıflar', 'Haftalık deneme sınavları', 'Eksik konularda özel ders', 'Gelişim raporları ve bireysel takip'],
     tone: 'bg-sun-soft',
@@ -26,6 +28,7 @@ const programs = [
     icon: GraduationCap,
     grade: '8. sınıf',
     title: 'LGS Hazırlık',
+    page: '/lgs-hazirlik/',
     text: 'Tam öğrenme modeliyle konu konu ilerleyen, soru çözüm kamplarıyla pekişen LGS programı.',
     items: ['Tam öğrenme modelli eğitim', 'Soru çözüm kampları', 'Rehberlik ve motivasyon', 'Performans analizi'],
     tone: 'bg-brand-soft',
@@ -35,6 +38,7 @@ const programs = [
     icon: ClipboardCheck,
     grade: 'LGS adayları',
     title: 'LGS Deneme Kulübü',
+    page: '/lgs-hazirlik/',
     text: 'Sınav heyecanını gerçek sınavdan önce prova edin.',
     items: ['50 deneme sınavı', 'Türkiye geneli ve kurum bazlı sınavlar', 'Gelişim takibi', 'Veli bilgilendirme sistemi'],
     tone: 'bg-coral-soft',
@@ -44,6 +48,7 @@ const programs = [
     icon: Target,
     grade: 'Tüm sınıflar',
     title: 'Birebir Özel Ders',
+    page: '',
     text: 'Deneme sonuçlarında öne çıkan eksik konular için öğrenciye özel ders planı. Grup dersinde yetişemediği konuyu birebir tamamlar.',
     items: ['Eksik öğrenmelerde özel ders', 'Kişiye özel öğrenme programı', 'Birebir rehberlik'],
     tone: 'bg-leaf-soft',
@@ -53,6 +58,7 @@ const programs = [
     icon: Sun,
     grade: 'Temmuz – Ağustos',
     title: 'Yaz Kursu',
+    page: '/yaz-okulu/',
     text: 'Yaz tatilinde akademik dersler, İngilizce konuşma pratiği, resim ve yüzme.',
     items: ['Tüm gün 09.00–17.00', 'Yarım gün 09.00–13.00 / 13.30–17.00', 'Öğle yemeği ve ara öğün'],
     tone: 'bg-sun-soft',
@@ -97,15 +103,26 @@ const programs = [
                   </li>
                 ))}
               </ul>
-              <a
-                href={site.whatsappHref(`Merhaba, "${p.title}" programı hakkında bilgi almak istiyorum.`)}
-                target="_blank"
-                rel="noopener"
-                class="mt-auto inline-flex cursor-pointer items-center gap-2 self-start pt-6 font-display text-lg font-bold text-ink underline decoration-2 underline-offset-4 hover:text-brand"
-              >
-                <WhatsAppIcon className="h-5 w-5" />
-                Bilgi al
-              </a>
+              <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-6">
+                {p.page && (
+                  <a
+                    href={p.page}
+                    class="inline-flex items-center gap-1.5 font-display text-lg font-bold text-brand underline decoration-2 underline-offset-4 hover:text-brand-deep"
+                  >
+                    Ayrıntılar <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <span class="sr-only">: {p.title}</span>
+                  </a>
+                )}
+                <a
+                  href={site.whatsappHref(`Merhaba, "${p.title}" programı hakkında bilgi almak istiyorum.`)}
+                  target="_blank"
+                  rel="noopener"
+                  class="inline-flex cursor-pointer items-center gap-2 font-display text-lg font-bold text-ink underline decoration-2 underline-offset-4 hover:text-brand"
+                >
+                  <WhatsAppIcon className="h-5 w-5" />
+                  Bilgi al
+                </a>
+              </div>
             </li>
           );
         })

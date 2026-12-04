@@ -203,7 +203,7 @@ export default function ContactForm() {
           />
           <span>
             Kişisel verilerimin iletişim amacıyla işlenmesine ilişkin{' '}
-            <a href="/kvkk" target="_blank" className="font-bold text-brand underline underline-offset-2">
+            <a href="/kvkk/" target="_blank" className="font-bold text-brand underline underline-offset-2">
               aydınlatma metnini
             </a>{' '}
             okudum.

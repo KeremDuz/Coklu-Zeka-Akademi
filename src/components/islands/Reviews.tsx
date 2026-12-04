@@ -1,13 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ExternalLink, Pause, Play, Star } from 'lucide-react';
+import { ExternalLink, Star } from 'lucide-react';
 import { GoogleG } from '../BrandIcons';
 import { getSupabase } from '@/lib/supabase';
 import { localHiddenReviews, mode } from '@/lib/store';
 import { manualReviews, manualSummary, mergeReviews } from '@/lib/reviews';
 import type { Review, ReviewsPayload } from '@/lib/types';
 import { site } from '@/config/site';
-
-const PLACE_ID = import.meta.env.PUBLIC_GOOGLE_PLACE_ID as string | undefined;
 
 // İlk çizimde (ve API'ye ulaşılamazsa) elle aktarılan Google yorumları gösterilir
 const INITIAL: ReviewsPayload = {
@@ -107,8 +105,7 @@ function relTime(r: Review) {
   return 'az önce';
 }
 
-function ReviewCard({ r, placeUrl, clone = false }: { r: Review; placeUrl: string; clone?: boolean }) {
-  const link = r.author_url || placeUrl;
+function ReviewCard({ r, clone = false }: { r: Review; clone?: boolean }) {
   return (
     <li
       className="sticker flex w-[18.5rem] shrink-0 flex-col gap-3 p-5 sm:w-[22rem]"
@@ -135,19 +132,11 @@ function ReviewCard({ r, placeUrl, clone = false }: { r: Review; placeUrl: strin
       ) : (
         <p className="text-[0.98rem] text-muted italic">Yorum metni olmadan puan verildi.</p>
       )}
-      <a
-        href={link}
-        target="_blank"
-        rel="noopener"
-        className="mt-auto inline-flex items-center gap-1.5 self-start pt-1 text-sm font-bold text-brand underline decoration-2 underline-offset-4"
-      >
-        Google'da oku <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-      </a>
     </li>
   );
 }
 
-function MarqueeRow({ reviews, reverse, paused, placeUrl }: { reviews: Review[]; reverse?: boolean; paused: boolean; placeUrl: string }) {
+function MarqueeRow({ reviews, reverse }: { reviews: Review[]; reverse?: boolean }) {
   // Az yorum varsa şerit boş kalmasın diye liste çoğaltılır
   const repeat = Math.max(1, Math.ceil(8 / reviews.length));
   const base = Array.from({ length: repeat }).flatMap(() => reviews);
@@ -155,15 +144,14 @@ function MarqueeRow({ reviews, reverse, paused, placeUrl }: { reviews: Review[];
   return (
     <div
       className="marquee relative overflow-hidden py-3 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
-      data-paused={paused}
       style={{ ['--marquee-duration' as string]: `${duration}s` }}
     >
       <ul className={`flex w-max gap-5 ${reverse ? 'animate-marquee-reverse' : 'animate-marquee'}`}>
         {base.map((r, i) => (
-          <ReviewCard key={`a-${r.id}-${i}`} r={r} placeUrl={placeUrl} clone={i >= reviews.length} />
+          <ReviewCard key={`a-${r.id}-${i}`} r={r} clone={i >= reviews.length} />
         ))}
         {base.map((r, i) => (
-          <ReviewCard key={`b-${r.id}-${i}`} r={r} placeUrl={placeUrl} clone />
+          <ReviewCard key={`b-${r.id}-${i}`} r={r} clone />
         ))}
       </ul>
     </div>
@@ -172,8 +160,6 @@ function MarqueeRow({ reviews, reverse, paused, placeUrl }: { reviews: Review[];
 
 export default function Reviews() {
   const [data, setData] = useState<ReviewsPayload>(INITIAL);
-  const [paused, setPaused] = useState(false);
-
   const load = useCallback(async () => {
     try {
       if (mode === 'supabase') {
@@ -223,8 +209,8 @@ export default function Reviews() {
   }, [load]);
 
   const reviews = data.reviews;
+  // Google Haritalar sayfası: tüm yorumlar ve "Yorum yaz" butonu orada
   const placeUrl = data.place_url || site.mapsUrl;
-  const writeUrl = data.write_review_url || site.reviewUrl(PLACE_ID);
   // 8+ yorumda iki şerit: biri sola, biri sağa kayar
   const rows = useMemo(
     () => (reviews.length >= 8 ? [reviews.filter((_, i) => i % 2 === 0), reviews.filter((_, i) => i % 2 === 1)] : [reviews]),
@@ -233,49 +219,37 @@ export default function Reviews() {
 
   return (
     <div>
-      <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-8">
-        <div className="sticker inline-flex items-center gap-5 self-start !rounded-[1.75rem] px-6 py-5">
-          <GoogleG className="h-12 w-12" />
-          <div>
-            {data.rating ? (
-              <>
-                <p className="flex items-baseline gap-2">
-                  <span className="font-display text-5xl leading-none font-extrabold">
-                    {data.rating.toLocaleString('tr-TR', { maximumFractionDigits: 1, minimumFractionDigits: 1 })}
-                  </span>
-                  <Stars value={data.rating} className="h-5 w-5" />
-                </p>
-                <p className="mt-1 font-semibold text-muted">
-                  Google'da {data.total?.toLocaleString('tr-TR')} değerlendirme
-                </p>
-              </>
-            ) : (
-              <>
-                <p className="font-display text-2xl leading-tight font-extrabold">Google yorumları</p>
-                <p className="font-semibold text-muted">Velilerimiz ve öğrencilerimiz anlatıyor</p>
-              </>
-            )}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="sticker inline-flex flex-col gap-5 !rounded-[1.75rem] px-6 py-5 sm:flex-row sm:items-center">
+          <div className="flex items-center gap-5">
+            <GoogleG className="h-12 w-12 shrink-0" />
+            <div>
+              {data.rating ? (
+                <>
+                  <p className="flex items-baseline gap-2">
+                    <span className="font-display text-5xl leading-none font-extrabold">
+                      {data.rating.toLocaleString('tr-TR', { maximumFractionDigits: 1, minimumFractionDigits: 1 })}
+                    </span>
+                    <Stars value={data.rating} className="h-5 w-5" />
+                  </p>
+                  <p className="mt-1 font-semibold text-muted">Google'da {data.total?.toLocaleString('tr-TR')} değerlendirme</p>
+                </>
+              ) : (
+                <>
+                  <p className="font-display text-2xl leading-tight font-extrabold">Google yorumları</p>
+                  <p className="font-semibold text-muted">Velilerimiz ve öğrencilerimiz anlatıyor</p>
+                </>
+              )}
+            </div>
           </div>
-        </div>
-
-        <div className="flex flex-wrap gap-3">
-          {reviews.length > 0 && (
-            <button
-              type="button"
-              onClick={() => setPaused((p) => !p)}
-              className="btn btn-paper"
-              aria-pressed={paused}
-              aria-label={paused ? 'Yorum şeridini oynat' : 'Yorum şeridini durdur'}
-            >
-              {paused ? <Play className="h-5 w-5" aria-hidden="true" /> : <Pause className="h-5 w-5" aria-hidden="true" />}
-              {paused ? 'Oynat' : 'Durdur'}
-            </button>
-          )}
-          <a href={placeUrl} target="_blank" rel="noopener" className="btn btn-paper">
-            Tümünü gör <ExternalLink className="h-4 w-4" aria-hidden="true" />
-          </a>
-          <a href={writeUrl} target="_blank" rel="noopener" className="btn btn-sun">
-            <Star className="h-5 w-5 fill-ink" aria-hidden="true" /> Yorum yaz
+          <a
+            href={placeUrl}
+            target="_blank"
+            rel="noopener"
+            className="btn btn-sun sm:ml-3"
+          >
+            <Star className="h-5 w-5 fill-ink" aria-hidden="true" /> Tümünü gör ve yorum yaz
+            <ExternalLink className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
       </div>
@@ -295,14 +269,10 @@ export default function Reviews() {
         {reviews.length > 0 && (
           <div className="grid gap-2" aria-label="Google yorumları" role="region">
             {rows.map((row, i) => (
-              <MarqueeRow key={i} reviews={row} reverse={i === 1} paused={paused} placeUrl={placeUrl} />
+              <MarqueeRow key={i} reviews={row} reverse={i === 1} />
             ))}
           </div>
         )}
-
-        <p className="mx-auto mt-6 flex max-w-7xl items-center gap-2 px-4 text-sm text-muted sm:px-6 lg:px-8">
-          <GoogleG className="h-4 w-4" /> Yorumlar Google Haritalar'dan alınır ve yeni yorumlar otomatik eklenir.
-        </p>
       </div>
     </div>
   );

@@ -4,10 +4,11 @@ const phoneDigits = '905453930730';
 
 export const site = {
   name: 'Çoklu Zeka Akademi',
+  url: 'https://cokluzekaakademi.com.tr',
   legalName: 'Özel Çoklu Zeka Akademi Kurs Merkezi',
   tagline: 'Konyaaltı · İlkokul ve Ortaokul',
   description:
-    "Konyaaltı'nda ilkokul ve ortaokul öğrencileri için okula destek, LGS hazırlık, LGS Deneme Kulübü, 6–10 kişilik VIP sınıflar ve yaz kursu.",
+    "Konyaaltı Toros Mahallesi'nde ilkokul ve ortaokul öğrencileri için etüt, okula destek, LGS hazırlık ve yaz okulu. 6–10 kişilik sınıflar, düzenli denemeler.",
 
   phoneDisplay: '0545 393 07 30',
   phoneHref: `tel:+${phoneDigits}`,
@@ -17,10 +18,12 @@ export const site = {
   instagramHandle: '@cokluzekakademi',
   instagramUrl: 'https://www.instagram.com/cokluzekakademi/',
 
+  // Google İşletme Profili'ndeki adresle birebir aynı tutulmalı (yerel SEO için)
   address: {
-    line1: 'Toros Mah. Atatürk Blv. Başak Apt. Kat: 3',
-    line2: '(Ülkü Fırın üstü) Konyaaltı / Antalya',
-    street: 'Toros Mah. Atatürk Blv. Başak Apt. Kat: 3',
+    line1: 'Toros Mah. Atatürk Blv. No: 52 Başak Apt. Kat: 3 D: 4',
+    line2: '(Ülkü Fırın üstü) 07070 Konyaaltı / Antalya',
+    street: 'Toros Mah. Atatürk Blv. No: 52 Başak Apt. Kat: 3 Daire: 4',
+    postalCode: '07070',
     district: 'Konyaaltı',
     city: 'Antalya',
     country: 'TR',
@@ -37,6 +40,14 @@ export const site = {
       ? `https://search.google.com/local/writereview?placeid=${placeId}`
       : 'https://maps.app.goo.gl/LQkRB5JvGPmMnYh18',
 } as const;
+
+// Program sayfaları: ana sayfa kartları, alt menü ve sayfalar arası bağlantılar buradan beslenir
+export const programPages = [
+  { href: '/lgs-hazirlik/', label: 'LGS Hazırlık', short: '8. sınıf ve LGS Deneme Kulübü' },
+  { href: '/okula-destek/', label: 'Okula Destek', short: '5, 6 ve 7. sınıf VIP sınıflar' },
+  { href: '/ilkokul-etut/', label: 'İlkokul Etüt', short: '1–4. sınıf etüt ve ödev takibi' },
+  { href: '/yaz-okulu/', label: 'Yaz Okulu', short: 'Temmuz–Ağustos, tam ve yarım gün' },
+] as const;
 
 export const nav = [
   { href: '/#duyurular', label: 'Duyurular' },
