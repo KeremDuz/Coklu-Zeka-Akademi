@@ -1,0 +1,84 @@
+---
+import Base from '@/layouts/Base.astro';
+import Header from '@/components/Header.astro';
+import Hero from '@/components/Hero.astro';
+import Programs from '@/components/Programs.astro';
+import Method from '@/components/Method.astro';
+import Faq from '@/components/Faq.astro';
+import Contact from '@/components/Contact.astro';
+import Footer from '@/components/Footer.astro';
+import QuickActions from '@/components/QuickActions.astro';
+import Announcements from '@/components/islands/Announcements';
+import Teachers from '@/components/islands/Teachers';
+import Reviews from '@/components/islands/Reviews';
+import {
+  isVisible,
+  listAnnouncements,
+  listTeachers,
+  seedAnnouncements,
+  seedTeachers,
+  sortAnnouncements,
+} from '@/lib/store';
+
+// Derleme anında içerik HTML'e gömülür (SEO için); tarayıcıda güncel veri yeniden çekilir.
+let announcements = sortAnnouncements(seedAnnouncements.filter((a) => isVisible(a)));
+let teachers = seedTeachers.filter((t) => t.is_active);
+try {
+  announcements = await listAnnouncements();
+  teachers = await listTeachers();
+} catch (err) {
+  console.warn('[build] Supabase verisi alınamadı, seed verisi kullanılıyor:', err);
+}
+---
+
+<Base>
+  <a href="#icerik" class="sr-only z-50 rounded-xl bg-sun px-4 py-2 font-bold focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
+    İçeriğe geç
+  </a>
+  <Header />
+  <main id="icerik">
+    <Hero />
+
+    <section id="duyurular" class="border-b-2 border-ink bg-cream py-20 sm:py-24" aria-labelledby="duyurular-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="eyebrow">Duyurular</p>
+            <h2 id="duyurular-title" class="section-title">Kurumdan haberler</h2>
+          </div>
+          <p class="max-w-md text-lg text-muted">Yeni dönem kayıtları, kurslar ve deneme sınavları burada duyurulur.</p>
+        </div>
+        <Announcements client:load initial={announcements} />
+      </div>
+    </section>
+
+    <Programs />
+    <Method />
+
+    <section id="kadro" class="border-b-2 border-ink bg-cream py-20 sm:py-24" aria-labelledby="kadro-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="eyebrow">Eğitim kadrosu</p>
+            <h2 id="kadro-title" class="section-title">Öğrencilerimizle çalışan ekip</h2>
+          </div>
+          <p class="max-w-md text-lg text-muted">Branş öğretmenlerimiz ve rehber öğretmenimiz her öğrencinin gelişimini birlikte takip eder.</p>
+        </div>
+        <Teachers client:visible initial={teachers} />
+      </div>
+    </section>
+
+    <section id="yorumlar" class="overflow-hidden border-b-2 border-ink bg-sky-soft py-20 sm:py-24" aria-labelledby="yorumlar-title">
+      <div class="reveal mx-auto mb-10 max-w-7xl px-4 sm:px-6 lg:px-8">
+        <p class="eyebrow">Yorumlar</p>
+        <h2 id="yorumlar-title" class="section-title">Veliler ve öğrenciler ne diyor?</h2>
+      </div>
+      <Reviews client:visible />
+    </section>
+
+    <Faq />
+    <Contact />
+  </main>
+  <Footer />
+  <QuickActions />
+</Base>

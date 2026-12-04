@@ -1,0 +1,28 @@
+---
+import { Phone } from 'lucide-react';
+import { WhatsAppIcon } from './BrandIcons';
+import { site } from '@/config/site';
+---
+
+<!-- Mobil: altta sabit Ara / WhatsApp çubuğu -->
+<div class="fixed inset-x-0 bottom-0 z-40 border-t-2 border-ink bg-cream/95 px-3 pt-2.5 pb-[calc(0.6rem+env(safe-area-inset-bottom))] backdrop-blur sm:hidden">
+  <div class="grid grid-cols-2 gap-2.5">
+    <a href={site.phoneHref} class="btn btn-primary !min-h-12">
+      <Phone className="h-5 w-5" aria-hidden="true" /> Ara
+    </a>
+    <a href={site.whatsappHref()} target="_blank" rel="noopener" class="btn btn-whatsapp !min-h-12">
+      <WhatsAppIcon className="h-5 w-5" /> WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- Masaüstü: sağ altta WhatsApp -->
+<a
+  href={site.whatsappHref()}
+  target="_blank"
+  rel="noopener"
+  class="btn btn-whatsapp fixed right-6 bottom-6 z-40 !h-16 !w-16 !rounded-full !p-0 max-sm:hidden"
+  aria-label="WhatsApp'tan yazın"
+>
+  <WhatsAppIcon className="h-8 w-8" />
+</a>

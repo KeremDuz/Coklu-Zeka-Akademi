@@ -1,0 +1,49 @@
+---
+// TASLAK: Yayına almadan önce bir hukukçuya kontrol ettirin (özellikle yurt dışı aktarım bölümü).
+import Base from '@/layouts/Base.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { site } from '@/config/site';
+---
+
+<Base title={`KVKK Aydınlatma Metni | ${site.name}`} description="Kişisel verilerin korunmasına ilişkin aydınlatma metni.">
+  <Header />
+  <main class="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+    <p class="eyebrow">KVKK</p>
+    <h1 class="mt-4 text-4xl font-extrabold sm:text-5xl">Kişisel Verilerin Korunması Aydınlatma Metni</h1>
+
+    <div class="mt-8 grid gap-6 text-lg leading-relaxed text-muted [&_h2]:mt-4 [&_h2]:text-2xl [&_h2]:font-extrabold">
+      <p>
+        {site.legalName} ("Kurum") olarak, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") kapsamında veri sorumlusu
+        sıfatıyla, internet sitemizdeki iletişim formu aracılığıyla paylaştığınız kişisel verileri aşağıda açıklanan şekilde
+        işliyoruz.
+      </p>
+
+      <h2>İşlenen veriler</h2>
+      <p>Ad soyad, telefon numarası, e-posta adresi (isteğe bağlı), öğrencinin sınıfı, ilgilenilen program ve mesaj içeriği.</p>
+
+      <h2>İşleme amacı ve hukuki sebep</h2>
+      <p>
+        Verileriniz yalnızca bilgi ve kayıt talebinize dönüş yapmak amacıyla, KVKK m. 5/2-c (bir sözleşmenin kurulmasıyla
+        doğrudan ilgili olması) ve m. 5/2-f (meşru menfaat) hukuki sebeplerine dayanarak işlenir.
+      </p>
+
+      <h2>Aktarım</h2>
+      <p>
+        Form bilgileri, mesajın Kuruma e-posta ile iletilmesi için e-posta gönderim hizmeti sağlayıcısına ve kaydın saklanması
+        için veritabanı hizmet sağlayıcısına aktarılır. Bu hizmet sağlayıcıların sunucuları yurt dışında bulunabilir. Veriler
+        bunun dışında üçüncü kişilerle paylaşılmaz.
+      </p>
+
+      <h2>Saklama süresi</h2>
+      <p>Talebiniz sonuçlandıktan sonra veriler, yasal saklama yükümlülükleri dışında makul süre içinde silinir.</p>
+
+      <h2>Haklarınız</h2>
+      <p>
+        KVKK m. 11 kapsamındaki haklarınızı kullanmak için {site.address.line1}, {site.address.line2} adresine yazılı olarak
+        başvurabilir ya da {site.phoneDisplay} numarasından bize ulaşabilirsiniz.
+      </p>
+    </div>
+  </main>
+  <Footer />
+</Base>

@@ -1,0 +1,115 @@
+---
+import { Backpack, BookOpen, Check, ClipboardCheck, GraduationCap, Sun, Target } from 'lucide-react';
+import { WhatsAppIcon } from './BrandIcons';
+import { site } from '@/config/site';
+
+const programs = [
+  {
+    icon: Backpack,
+    grade: '1–4. sınıf',
+    title: 'İlkokul Etüt ve Okula Destek',
+    text: 'Okulda işlenen konuların tekrarı ve ödev takibi. Akıl ve zeka oyunlarıyla düşünme becerisi.',
+    items: ['Okul derslerine destek', 'Akıl ve zeka oyunları', 'Dikkat, algılama ve odaklama çalışmaları'],
+    tone: 'bg-sky-soft',
+    badge: 'bg-sky',
+  },
+  {
+    icon: BookOpen,
+    grade: '5, 6 ve 7. sınıf',
+    title: 'VIP Sınıflarda Okula Destek',
+    text: 'Sınırlı kontenjanlı küçük sınıflarda, öğretmen her öğrencinin eksiğini görebilir.',
+    items: ['6, 8 ya da 10 kişilik sınıflar', 'Haftalık deneme sınavları', 'Eksik konularda özel ders', 'Gelişim raporları ve bireysel takip'],
+    tone: 'bg-sun-soft',
+    badge: 'bg-sun',
+  },
+  {
+    icon: GraduationCap,
+    grade: '8. sınıf',
+    title: 'LGS Hazırlık',
+    text: 'Tam öğrenme modeliyle konu konu ilerleyen, soru çözüm kamplarıyla pekişen LGS programı.',
+    items: ['Tam öğrenme modelli eğitim', 'Soru çözüm kampları', 'Rehberlik ve motivasyon', 'Performans analizi'],
+    tone: 'bg-brand-soft',
+    badge: 'bg-brand text-white',
+  },
+  {
+    icon: ClipboardCheck,
+    grade: 'LGS adayları',
+    title: 'LGS Deneme Kulübü',
+    text: 'Sınav heyecanını gerçek sınavdan önce prova edin.',
+    items: ['50 deneme sınavı', 'Türkiye geneli ve kurum bazlı sınavlar', 'Gelişim takibi', 'Veli bilgilendirme sistemi'],
+    tone: 'bg-coral-soft',
+    badge: 'bg-coral text-white',
+  },
+  {
+    icon: Target,
+    grade: 'Tüm sınıflar',
+    title: 'Birebir Özel Ders',
+    text: 'Deneme sonuçlarında öne çıkan eksik konular için öğrenciye özel ders planı. Grup dersinde yetişemediği konuyu birebir tamamlar.',
+    items: ['Eksik öğrenmelerde özel ders', 'Kişiye özel öğrenme programı', 'Birebir rehberlik'],
+    tone: 'bg-leaf-soft',
+    badge: 'bg-leaf text-white',
+  },
+  {
+    icon: Sun,
+    grade: 'Temmuz – Ağustos',
+    title: 'Yaz Kursu',
+    text: 'Yaz tatilinde akademik dersler, İngilizce konuşma pratiği, resim ve yüzme.',
+    items: ['Tüm gün 09.00–17.00', 'Yarım gün 09.00–13.00 / 13.30–17.00', 'Öğle yemeği ve ara öğün'],
+    tone: 'bg-sun-soft',
+    badge: 'bg-sun',
+  },
+];
+---
+
+<section id="programlar" class="border-b-2 border-ink bg-paper py-20 sm:py-24" aria-labelledby="programlar-title">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="reveal flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-2xl">
+        <p class="eyebrow">Programlar</p>
+        <h2 id="programlar-title" class="section-title">Her sınıfa ayrı bir yol haritası</h2>
+      </div>
+      <p class="max-w-md text-lg text-muted">
+        İlkokuldan LGS'ye kadar grup dersi, birebir ders ve deneme sınavlarını öğrencinin seviyesine göre birleştiriyoruz.
+      </p>
+    </div>
+
+    <ul class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {
+        programs.map((p) => {
+          const Icon = p.icon;
+          return (
+            <li class:list={['reveal sticker group flex flex-col p-6 transition-transform duration-200 hover:-translate-y-1', p.tone]}>
+              <div class="flex items-center justify-between gap-3">
+                <span class="grid h-12 w-12 place-items-center rounded-2xl border-2 border-ink bg-paper">
+                  <Icon className="h-6 w-6" aria-hidden="true" />
+                </span>
+                <span class:list={['rounded-full border-2 border-ink px-3 py-1 text-sm font-bold', p.badge]}>{p.grade}</span>
+              </div>
+              <h3 class="mt-5 text-2xl font-extrabold">{p.title}</h3>
+              <p class="mt-2 text-muted">{p.text}</p>
+              <ul class="mt-4 grid gap-2">
+                {p.items.map((it) => (
+                  <li class="flex items-start gap-2 font-semibold">
+                    <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ink text-white">
+                      <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />
+                    </span>
+                    {it}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={site.whatsappHref(`Merhaba, "${p.title}" programı hakkında bilgi almak istiyorum.`)}
+                target="_blank"
+                rel="noopener"
+                class="mt-auto inline-flex cursor-pointer items-center gap-2 self-start pt-6 font-display text-lg font-bold text-ink underline decoration-2 underline-offset-4 hover:text-brand"
+              >
+                <WhatsAppIcon className="h-5 w-5" />
+                Bilgi al
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>

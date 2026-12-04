@@ -1,0 +1,191 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/baloo-2';
+@import '@fontsource-variable/nunito';
+
+@theme {
+  --color-brand: #1f4fd1;
+  --color-brand-deep: #163a9e;
+  --color-brand-soft: #e6edff;
+  --color-ink: #14213d;
+  --color-muted: #4a5672;
+  --color-sun: #ffc83d;
+  --color-sun-soft: #fff1c7;
+  --color-coral: #e8483a;
+  --color-coral-soft: #ffe1dc;
+  --color-danger: #b42318;
+  --color-leaf: #1e9e68;
+  --color-leaf-soft: #d9f5e8;
+  --color-sky: #55b8e8;
+  --color-sky-soft: #ddf2fc;
+  --color-cream: #fff8ec;
+  --color-paper: #ffffff;
+  --color-whatsapp: #25d366;
+
+  --font-display: 'Baloo 2 Variable', 'Baloo 2', ui-rounded, system-ui, sans-serif;
+  --font-sans: 'Nunito Variable', 'Nunito', ui-rounded, system-ui, sans-serif;
+
+  --shadow-sticker: 4px 4px 0 0 var(--color-ink);
+  --shadow-sticker-sm: 3px 3px 0 0 var(--color-ink);
+  --shadow-sticker-lg: 6px 6px 0 0 var(--color-ink);
+
+  --animate-marquee: marquee var(--marquee-duration, 60s) linear infinite;
+  --animate-marquee-reverse: marquee var(--marquee-duration, 60s) linear infinite reverse;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-50% - var(--marquee-gap, 1.25rem) / 2));
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--color-sun);
+    color: var(--color-ink);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Çıkartma kart: beyaz zemin, lacivert kontur, sert ofset gölge */
+  .sticker {
+    @apply rounded-3xl border-2 border-ink bg-paper;
+    box-shadow: var(--shadow-sticker);
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-ink px-5 py-2.5 font-display text-[1.05rem] font-bold leading-none whitespace-nowrap transition-[transform,box-shadow,background-color] duration-150 ease-out select-none;
+    box-shadow: var(--shadow-sticker-sm);
+  }
+  .btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 0 var(--color-ink);
+  }
+  .btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 0 var(--color-ink);
+  }
+  .btn-primary {
+    @apply bg-brand text-white hover:bg-brand-deep;
+  }
+  .btn-sun {
+    @apply bg-sun text-ink;
+  }
+  .btn-whatsapp {
+    @apply bg-whatsapp text-ink;
+  }
+  .btn-paper {
+    @apply bg-paper text-ink;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-paper px-3 py-1 text-sm font-bold;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border-2 border-ink bg-sun px-3.5 py-1 font-display text-sm font-bold tracking-wide text-ink uppercase;
+    box-shadow: 2px 2px 0 0 var(--color-ink);
+  }
+
+  .section-title {
+    @apply mt-4 text-[2.1rem] font-extrabold sm:text-5xl;
+    letter-spacing: -0.01em;
+  }
+
+  /* Yorum şeridi: üzerine gelince, klavyeyle odaklanınca veya Durdur'a basınca durur */
+  .marquee:hover > ul,
+  .marquee:focus-within > ul,
+  .marquee[data-paused='true'] > ul {
+    animation-play-state: paused;
+  }
+
+  /* Kareli defter dokusu */
+  .grid-paper {
+    background-color: var(--color-cream);
+    background-image:
+      linear-gradient(to right, rgb(31 79 209 / 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(31 79 209 / 0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .field {
+    @apply w-full rounded-xl border-2 border-ink/80 bg-paper px-4 py-3 text-base text-ink placeholder:text-muted/70 transition-shadow duration-150 outline-none;
+  }
+  .field:focus {
+    @apply border-brand;
+    box-shadow: 0 0 0 4px rgb(31 79 209 / 0.18);
+  }
+  .field[aria-invalid='true'] {
+    @apply border-danger;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-bold text-ink;
+  }
+}
+
+@layer utilities {
+  /* Yalnızca JS çalışıyorsa gizlenir; JS yoksa içerik her zaman görünür */
+  :where(.js) .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.5s ease-out,
+      transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  :where(.js) .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :where(.js) .reveal {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}

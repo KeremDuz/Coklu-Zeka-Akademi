@@ -1,0 +1,18 @@
+---
+// Dekoratif yapboz parçası (logodaki motif)
+interface Props {
+  class?: string;
+  fill?: string;
+  stroke?: string;
+}
+const { class: cls = 'h-16 w-16', fill = '#FFC83D', stroke = '#14213D' } = Astro.props;
+---
+
+<svg viewBox="0 0 100 100" class={cls} aria-hidden="true">
+  <path
+    d="M22 24 Q22 20 26 20 H39 C37 6 63 6 61 20 H74 Q78 20 78 24 V37 C92 35 92 63 78 61 V74 Q78 78 74 78 H61 C63 92 37 92 39 78 H26 Q22 78 22 74 V61 C34 63 34 35 22 37 Z"
+    fill={fill}
+    stroke={stroke}
+    stroke-width="3.5"
+    stroke-linejoin="round"></path>
+</svg>

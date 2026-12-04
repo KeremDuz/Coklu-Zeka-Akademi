@@ -1,0 +1,134 @@
+{
+  "announcements": [
+    {
+      "id": "8b0a6f0e-3f3e-4c1a-9a51-0d7f1e2a0001",
+      "title": "Yaz Kursu",
+      "summary": "Yaz tatili boyunca keşfet, öğren, eğlen! Akademik dersler, İngilizce konuşma pratiği, akıl ve zeka oyunları, resim ve yüzme bir arada.",
+      "body": "Yaz kursumuzda çocuklarımız:\n\n• Türkçe, matematik, fen bilimleri, sosyal bilgiler ve İngilizce dersleriyle akademik olarak güçlenecek,\n• Speaking çalışmalarıyla İngilizceyi aktif kullanacak,\n• Akıl ve zeka oyunlarıyla düşünme becerilerini geliştirecek,\n• Dikkat, algılama ve odaklama çalışmalarıyla zihinsel becerilerini destekleyecek,\n• Resim çalışmalarıyla hayal güçlerini özgürce yansıtacak,\n• Yüzme etkinlikleriyle enerjilerini doğru şekilde kullanacak.\n\nTüm gün: 09.00–17.00\nYarım gün: 09.00–13.00 ya da 13.30–17.00\nÖğle yemeği ve ara öğün dahildir.",
+      "category": "kurs",
+      "image_url": "/images/duyurular/yaz-kursu.webp",
+      "date_label": "6 Temmuz – 28 Ağustos",
+      "expires_at": null,
+      "is_pinned": true,
+      "is_published": true,
+      "created_at": "2026-05-12T09:00:00.000Z"
+    },
+    {
+      "id": "8b0a6f0e-3f3e-4c1a-9a51-0d7f1e2a0002",
+      "title": "LGS Deneme Kulübü",
+      "summary": "50 deneme sınavı, Türkiye geneli sınavlar ve kurum bazlı değerlendirmelerle LGS'ye sınav heyecanını prova ederek hazırlan.",
+      "body": "LGS yolculuğu sadece çalışmak değil, aynı zamanda düzenli olarak kendini test etmek ile mümkün.\n\n• 50 deneme sınavı\n• Nitelikli deneme sınavları\n• Türkiye geneli sınavlar\n• Kurum bazlı sınavlar\n• Gelişim takibi\n• Veli bilgilendirme sistemi\n\nÖğrencimizin gelişimini sınav sınav takip ediyor, velilerimizi düzenli bilgilendirme sistemimizle sürecin bir parçası yapıyoruz.",
+      "category": "sinav",
+      "image_url": "/images/duyurular/lgs-deneme-kulubu.webp",
+      "date_label": "8. sınıflar",
+      "expires_at": null,
+      "is_pinned": false,
+      "is_published": true,
+      "created_at": "2025-08-21T09:00:00.000Z"
+    },
+    {
+      "id": "8b0a6f0e-3f3e-4c1a-9a51-0d7f1e2a0003",
+      "title": "5, 6, 7 ve 8. Sınıflar İçin Tam Öğrenme Modelli Eğitim",
+      "summary": "Grup dersleri ve bireysel derslerle her öğrencinin ihtiyacına uygun bir eğitim süreci; konular eksiksiz öğrenilmeden geçilmiyor.",
+      "body": "Grup dersleri ve bireysel derslerle her öğrencinin öğrenme ihtiyaçlarına uygun bir eğitim süreci yürütüyor, konuları eksiksiz öğrenmelerini sağlayarak akademik gelişimlerini adım adım destekliyoruz.\n\n• Uzman ve deneyimli öğretmen kadrosu\n• Kişiye özel öğrenme programları\n• Birebir rehberlik ve takip\n• Düzenli deneme sınavları ve performans analizi\n• Eksik öğrenmelerde özel ders desteği",
+      "category": "kurs",
+      "image_url": "/images/duyurular/tam-ogrenme.webp",
+      "date_label": "Kayıtlar açık",
+      "expires_at": null,
+      "is_pinned": false,
+      "is_published": true,
+      "created_at": "2026-09-01T09:00:00.000Z"
+    },
+    {
+      "id": "8b0a6f0e-3f3e-4c1a-9a51-0d7f1e2a0004",
+      "title": "5, 6 ve 7. Sınıflar İçin VIP Sınıflar",
+      "summary": "6, 8 ya da 10 kişilik sınıflar, haftalık deneme sınavları ve gelişim raporları. Kontenjan sınırlıdır.",
+      "body": "5, 6 ve 7. sınıf öğrencileri için özel olarak hazırlanan eğitim programlarımızla çocuklarınızı geleceğe birlikte hazırlayalım.\n\n• 6, 8 ya da 10 kişilik VIP sınıflar\n• Eksik konularda özel ders desteği\n• Alanında uzman öğretmenler\n• Haftalık deneme sınavları\n• Soru çözüm kampları\n• Rehberlik ve motivasyon\n• Gelişim raporları ve bireysel takip",
+      "category": "kurs",
+      "image_url": "/images/duyurular/vip-siniflar.webp",
+      "date_label": "Sınırlı kontenjan",
+      "expires_at": null,
+      "is_pinned": false,
+      "is_published": true,
+      "created_at": "2025-08-07T09:00:00.000Z"
+    },
+    {
+      "id": "8b0a6f0e-3f3e-4c1a-9a51-0d7f1e2a0005",
+      "title": "5, 6 ve 7. Sınıflarda Okula Destek",
+      "summary": "Akademik destek, zihinsel gelişim ve bireysel takip: her öğrencinin öğrenme biçimine göre okul derslerine destek.",
+      "body": "Her öğrencinin farklı öğrenme biçimine ve farklı ihtiyaçlara sahip olduğuna inanıyor, çocuklarımızı bireysel özelliklerini dikkate alarak destekliyoruz.\n\n• Uzman ve deneyimli eğitim kadrosu\n• Kişiye özel öğrenme programları\n• Birebir rehberlik\n• Düzenli deneme sınavları ve performans analizi\n• Zengin kaynak ve özel ders desteği\n• Akademik başarı odaklı eğitim modeli",
+      "category": "kurs",
+      "image_url": "/images/duyurular/okula-destek.webp",
+      "date_label": null,
+      "expires_at": null,
+      "is_pinned": false,
+      "is_published": false,
+      "created_at": "2026-08-23T09:00:00.000Z"
+    }
+  ],
+  "teachers": [
+    {
+      "id": "3c1d2e4f-5a6b-4c7d-8e9f-00000000a001",
+      "name": "Ayşe Demir",
+      "branch": "Matematik",
+      "bio": "Ortaokul matematiği, LGS yeni nesil sorular ve eksik konu tamamlama.",
+      "photo_url": "/images/kadro/ornek-1.webp",
+      "sort_order": 1,
+      "is_active": true
+    },
+    {
+      "id": "3c1d2e4f-5a6b-4c7d-8e9f-00000000a002",
+      "name": "Mehmet Kaya",
+      "branch": "Fen Bilimleri",
+      "bio": "Deney ve modellerle fen konuları, LGS fen soru çözüm kampları.",
+      "photo_url": "/images/kadro/ornek-2.webp",
+      "sort_order": 2,
+      "is_active": true
+    },
+    {
+      "id": "3c1d2e4f-5a6b-4c7d-8e9f-00000000a003",
+      "name": "Zeynep Yılmaz",
+      "branch": "Türkçe",
+      "bio": "Okuduğunu anlama, paragraf ve sözel mantık çalışmaları.",
+      "photo_url": "/images/kadro/ornek-3.webp",
+      "sort_order": 3,
+      "is_active": true
+    },
+    {
+      "id": "3c1d2e4f-5a6b-4c7d-8e9f-00000000a004",
+      "name": "Emre Şahin",
+      "branch": "İngilizce",
+      "bio": "Speaking pratiği, kelime ve LGS İngilizce testleri.",
+      "photo_url": "/images/kadro/ornek-4.webp",
+      "sort_order": 4,
+      "is_active": true
+    },
+    {
+      "id": "3c1d2e4f-5a6b-4c7d-8e9f-00000000a005",
+      "name": "Elif Arslan",
+      "branch": "Sosyal Bilgiler · İnkılap Tarihi",
+      "bio": "Harita, zaman çizelgesi ve konu özetleriyle sosyal bilgiler.",
+      "photo_url": "/images/kadro/ornek-5.webp",
+      "sort_order": 5,
+      "is_active": true
+    },
+    {
+      "id": "3c1d2e4f-5a6b-4c7d-8e9f-00000000a006",
+      "name": "Burak Çelik",
+      "branch": "Rehberlik (PDR)",
+      "bio": "Birebir rehberlik, çalışma planı, motivasyon ve veli görüşmeleri.",
+      "photo_url": "/images/kadro/ornek-6.webp",
+      "sort_order": 6,
+      "is_active": true
+    },
+    {
+      "id": "3c1d2e4f-5a6b-4c7d-8e9f-00000000a007",
+      "name": "Selin Aydın",
+      "branch": "Sınıf Öğretmeni (İlkokul)",
+      "bio": "İlkokul öğrencileri için etüt, ödev takibi, akıl ve zeka oyunları.",
+      "photo_url": "/images/kadro/ornek-7.webp",
+      "sort_order": 7,
+      "is_active": true
+    }
+  ]
+}

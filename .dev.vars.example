@@ -1,0 +1,22 @@
+# Worker'ın yerel geliştirme gizlileri. Kopyalayıp .dev.vars yapın (git'e girmez).
+# Canlıda bunlar `npx wrangler secret put <AD>` ile eklenir.
+
+# Yerelde e-posta göndermeden formu denemek için:
+CONTACT_DRY_RUN=true
+
+RESEND_API_KEY=
+CONTACT_TO_EMAIL=
+
+SUPABASE_URL=
+SUPABASE_SERVICE_ROLE_KEY=
+
+GOOGLE_MAPS_API_KEY=
+GOOGLE_PLACE_ID=
+
+# Google Business Profile API (tüm yorumlar + anında bildirim)
+GBP_CLIENT_ID=
+GBP_CLIENT_SECRET=
+GBP_REFRESH_TOKEN=
+GBP_ACCOUNT_ID=
+GBP_LOCATION_ID=
+REVIEWS_WEBHOOK_TOKEN=

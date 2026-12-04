@@ -1,0 +1,117 @@
+---
+import { ArrowDown, MapPin, Phone, Star } from 'lucide-react';
+import { WhatsAppIcon } from './BrandIcons';
+import Puzzle from './Puzzle.astro';
+import { site } from '@/config/site';
+
+const facts = [
+  { value: '1–8.', unit: 'sınıf', label: 'İlkokul ve ortaokul', bg: 'bg-sky-soft' },
+  { value: '6–10', unit: 'kişi', label: 'VIP sınıf mevcudu', bg: 'bg-sun-soft' },
+  { value: '50', unit: 'deneme', label: 'LGS Deneme Kulübü', bg: 'bg-coral-soft' },
+  { value: 'Kat 3', unit: '', label: 'Ülkü Fırın üstü, Toros Mah.', bg: 'bg-leaf-soft' },
+];
+---
+
+<section class="grid-paper relative overflow-hidden border-b-2 border-ink" aria-labelledby="hero-title">
+  <!-- dekor -->
+  <Puzzle class="pointer-events-none absolute -top-6 -left-8 h-28 w-28 rotate-12 opacity-90 max-sm:hidden" fill="#55B8E8" />
+
+  <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 pt-10 pb-14 sm:px-6 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:px-8 lg:pt-16 lg:pb-20">
+    <div class="relative">
+      <p class="eyebrow">
+        <MapPin className="h-4 w-4" aria-hidden="true" />
+        {site.tagline}
+      </p>
+
+      <h1 id="hero-title" class="mt-5 text-[2.6rem] leading-[1.02] font-extrabold tracking-tight sm:text-6xl lg:text-[4.1rem]">
+        Eksik konu kalmadan,{' '}
+        <span class="relative inline-block whitespace-nowrap text-brand">
+          adım adım
+          <svg class="absolute -bottom-2 left-0 h-3.5 w-full" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M3 9 C 40 2, 70 13, 105 7 S 170 3, 197 8" fill="none" stroke="#FFC83D" stroke-width="5" stroke-linecap="round"></path>
+          </svg>
+        </span>{' '}
+        başarı.
+      </h1>
+
+      <p class="mt-6 max-w-xl text-lg text-muted sm:text-[1.2rem]">
+        Çoklu Zeka Akademi, Konyaaltı'nda ilkokul ve ortaokul öğrencilerine okula destek, LGS hazırlık ve birebir ders veriyor.
+        Eksikleri düzenli deneme sınavlarıyla tespit edip özel derste tamamlıyor, gelişimi veliyle birlikte takip ediyoruz.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={site.phoneHref} class="btn btn-primary !min-h-14 !px-6 !text-lg max-sm:w-full">
+          <Phone className="h-5 w-5" aria-hidden="true" />
+          Hemen Ara
+        </a>
+        <a href={site.whatsappHref()} target="_blank" rel="noopener" class="btn btn-whatsapp !min-h-14 !px-6 !text-lg max-sm:w-full">
+          <WhatsAppIcon className="h-5 w-5" />
+          WhatsApp'tan Yaz
+        </a>
+      </div>
+
+      <a href="#programlar" class="mt-6 inline-flex items-center gap-2 font-bold text-brand underline decoration-2 underline-offset-4 hover:text-brand-deep">
+        Programlarımızı inceleyin
+        <ArrowDown className="h-4 w-4" aria-hidden="true" />
+      </a>
+    </div>
+
+    <!-- görsel kolaj -->
+    <div class="relative mx-auto w-full max-w-[560px] lg:mr-0">
+      <div class="sticker relative rotate-[-2deg] overflow-hidden !rounded-[1.75rem] p-2.5">
+        <img
+          src="/images/site/sinif.webp"
+          alt="Öğretmen, sınıfta bir öğrenciyle çak yapıyor"
+          width="580"
+          height="284"
+          class="aspect-[580/284] w-full rounded-[1.2rem] object-cover"
+          fetchpriority="high"
+        />
+      </div>
+      <span class="absolute -top-3 left-1/2 h-7 w-28 -translate-x-1/2 rotate-[-4deg] rounded-sm bg-sun/80 shadow-sm" aria-hidden="true"></span>
+
+      <div class="sticker relative mt-[-1.5rem] ml-auto w-[78%] rotate-[2.5deg] overflow-hidden !rounded-[1.5rem] p-2">
+        <img
+          src="/images/site/calisma.webp"
+          alt="Öğrenciler masada birlikte çalışıyor, öğretmen yardım ediyor"
+          width="748"
+          height="300"
+          loading="lazy"
+          class="aspect-[748/300] w-full rounded-[1rem] object-cover"
+        />
+      </div>
+
+      <div class="sticker absolute top-[38%] -left-3 flex rotate-[-5deg] items-center gap-2 !rounded-2xl bg-sun px-3.5 py-2 sm:-left-8">
+        <Star className="h-5 w-5 fill-ink" aria-hidden="true" />
+        <span class="font-display text-[0.95rem] leading-tight font-bold">Haftalık<br />deneme sınavları</span>
+      </div>
+      <div class="sticker absolute -right-2 -bottom-6 rotate-[4deg] !rounded-2xl bg-paper px-3.5 py-2 sm:-right-5">
+        <span class="font-display text-[0.95rem] leading-tight font-bold">Veli bilgilendirme<br /><span class="text-brand">sistemi</span></span>
+      </div>
+      <svg class="absolute -top-8 -right-4 h-20 w-20 animate-[spin_24s_linear_infinite] max-sm:hidden" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="20" fill="#FFC83D" stroke="#14213D" stroke-width="3"></circle>
+        {
+          Array.from({ length: 10 }).map((_, i) => (
+            <rect x="48" y="8" width="5" height="14" rx="2.5" fill="#FFC83D" stroke="#14213D" stroke-width="2" transform={`rotate(${i * 36} 50 50)`} />
+          ))
+        }
+      </svg>
+    </div>
+  </div>
+
+  <!-- hızlı bilgi şeridi -->
+  <div class="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
+    <ul class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      {
+        facts.map((f) => (
+          <li class:list={['sticker flex flex-col gap-0.5 !rounded-2xl px-4 py-3.5 sm:px-5', f.bg]}>
+            <span class="font-display text-[1.7rem] leading-none font-extrabold sm:text-3xl">
+              {f.value} <span class="text-lg font-bold sm:text-xl">{f.unit}</span>
+            </span>
+            <span class="text-sm font-semibold text-muted sm:text-[0.95rem]">{f.label}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

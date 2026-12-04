@@ -1,0 +1,91 @@
+---
+import { Clock, MapPin, Navigation, Phone } from 'lucide-react';
+import { InstagramIcon, WhatsAppIcon } from './BrandIcons';
+import ContactForm from './islands/ContactForm';
+import { site } from '@/config/site';
+---
+
+<section id="iletisim" class="border-b-2 border-ink bg-paper py-20 sm:py-24" aria-labelledby="iletisim-title">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="reveal max-w-2xl">
+      <p class="eyebrow">İletişim</p>
+      <h2 id="iletisim-title" class="section-title">Tanışmak için uğrayın ya da tek tuşla ulaşın</h2>
+    </div>
+
+    <div class="mt-12 grid gap-8 lg:grid-cols-[1fr_1.1fr]">
+      <div class="flex flex-col gap-5">
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+          <a href={site.phoneHref} class="reveal sticker group flex cursor-pointer items-center gap-4 bg-brand p-5 text-white transition-transform duration-200 hover:-translate-y-1">
+            <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border-2 border-ink bg-paper text-ink">
+              <Phone className="h-6 w-6" aria-hidden="true" />
+            </span>
+            <span>
+              <span class="block text-sm font-bold text-white/80">Hemen arayın</span>
+              <span class="font-display text-xl font-extrabold whitespace-nowrap">{site.phoneDisplay}</span>
+            </span>
+          </a>
+          <a
+            href={site.whatsappHref()}
+            target="_blank"
+            rel="noopener"
+            class="reveal sticker group flex cursor-pointer items-center gap-4 bg-whatsapp p-5 transition-transform duration-200 hover:-translate-y-1"
+          >
+            <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border-2 border-ink bg-paper">
+              <WhatsAppIcon className="h-6 w-6 text-[#128C4A]" />
+            </span>
+            <span>
+              <span class="block text-sm font-bold text-ink/75">WhatsApp'tan yazın</span>
+              <span class="font-display text-xl font-extrabold">Mesaj gönder</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="reveal sticker grid gap-5 p-6">
+          <div class="flex items-start gap-4">
+            <MapPin className="mt-1 h-6 w-6 shrink-0 text-coral" aria-hidden="true" />
+            <address class="not-italic">
+              <span class="block font-display text-lg font-bold">{site.address.line1}</span>
+              <span class="text-muted">{site.address.line2}</span>
+            </address>
+          </div>
+          <div class="flex items-start gap-4">
+            <Clock className="mt-1 h-6 w-6 shrink-0 text-brand" aria-hidden="true" />
+            <p>
+              <span class="block font-display text-lg font-bold">Ziyaret ve kayıt</span>
+              <span class="text-muted">Gelmeden önce arayıp randevu almanızı öneririz.</span>
+            </p>
+          </div>
+          <div class="flex items-start gap-4">
+            <InstagramIcon className="mt-1 h-6 w-6 shrink-0 text-[#C13584]" />
+            <p>
+              <a href={site.instagramUrl} target="_blank" rel="noopener" class="font-display text-lg font-bold underline decoration-2 underline-offset-4 hover:text-brand">
+                {site.instagramHandle}
+              </a>
+              <span class="block text-muted">Duyuru ve etkinlik paylaşımları</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="reveal sticker overflow-hidden !rounded-[1.75rem]">
+          <iframe
+            title="Çoklu Zeka Akademi konumu, Google Haritalar"
+            src={site.mapsEmbedUrl}
+            class="block h-[22rem] w-full border-0 lg:h-[24rem]"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+          <div class="flex flex-wrap items-center justify-between gap-3 border-t-2 border-ink bg-sun-soft px-5 py-4">
+            <span class="font-bold">Ülkü Fırın'ın üstü, 3. kat</span>
+            <a href={site.directionsUrl} target="_blank" rel="noopener" class="btn btn-sun !min-h-11">
+              <Navigation className="h-5 w-5" aria-hidden="true" /> Yol tarifi al
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <ContactForm client:visible />
+      </div>
+    </div>
+  </div>
+</section>

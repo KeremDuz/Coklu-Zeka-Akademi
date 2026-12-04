@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /yonetim
+
+Sitemap: https://cokluzekaakademi.pages.dev/sitemap-index.xml

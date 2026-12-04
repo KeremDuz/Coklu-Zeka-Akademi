@@ -1,0 +1,33 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "coklu-zeka-akademi",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "upload_source_maps": true,
+
+  // Astro'nun ürettiği statik site. /api/* istekleri önce worker'a gider.
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // Google yorum senkronu: her 15 dakikada tetiklenir.
+  // Places API kullanılıyorsa worker bunu saatte bire düşürür (ücretsiz kota için).
+  "triggers": { "crons": ["*/15 * * * *"] },
+
+  // Gizli olmayan ayarlar. Gizli anahtarlar `wrangler secret put` ile eklenir (README'ye bakın).
+  "vars": {
+    "SITE_NAME": "Çoklu Zeka Akademi",
+    "CONTACT_TO_EMAIL": "",
+    "CONTACT_FROM_EMAIL": "Çoklu Zeka Akademi <onboarding@resend.dev>",
+    "SUPABASE_URL": "",
+    "GOOGLE_PLACE_ID": "",
+    "GOOGLE_PLACE_QUERY": "Çoklu Zeka Akademi, Atatürk Blv., Konyaaltı, Antalya",
+    "GBP_ACCOUNT_ID": "",
+    "GBP_LOCATION_ID": ""
+  }
+}

@@ -1,0 +1,108 @@
+---
+import { Menu, Phone, X } from 'lucide-react';
+import Logo from './Logo.astro';
+import { WhatsAppIcon } from './BrandIcons';
+import { nav, site } from '@/config/site';
+---
+
+<header
+  id="site-header"
+  class="sticky top-0 z-40 border-b-2 border-transparent bg-cream/90 backdrop-blur-md transition-colors duration-200 data-[scrolled=true]:border-ink"
+>
+  <div class="mx-auto flex h-[4.75rem] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <Logo />
+
+    <nav aria-label="Ana menü" class="hidden xl:block">
+      <ul class="flex items-center gap-1">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="rounded-xl px-3 py-2 font-display text-[1.02rem] font-semibold text-ink transition-colors duration-150 hover:bg-sun-soft"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href={site.whatsappHref()}
+        target="_blank"
+        rel="noopener"
+        class="btn btn-whatsapp hidden !px-3 sm:inline-flex"
+        aria-label="WhatsApp'tan yazın"
+      >
+        <WhatsAppIcon className="h-5 w-5" />
+      </a>
+      <a href={site.phoneHref} class="btn btn-primary hidden sm:inline-flex">
+        <Phone className="h-[1.1rem] w-[1.1rem]" aria-hidden="true" />
+        {site.phoneDisplay}
+      </a>
+      <button
+        type="button"
+        id="menu-toggle"
+        class="group btn btn-paper !min-h-11 !px-3 xl:!hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Menüyü aç"
+      >
+        <Menu className="h-6 w-6 group-aria-expanded:hidden" aria-hidden="true" />
+        <X className="hidden h-6 w-6 group-aria-expanded:block" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t-2 border-ink bg-cream xl:hidden" data-open="false">
+    <nav aria-label="Mobil menü" class="mx-auto max-w-7xl px-4 py-4 sm:px-6">
+      <ul class="grid gap-1">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="block rounded-xl px-3 py-3 font-display text-lg font-semibold text-ink hover:bg-sun-soft"
+                data-close-menu
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-4 grid grid-cols-2 gap-3 sm:hidden">
+        <a href={site.phoneHref} class="btn btn-primary">
+          <Phone className="h-5 w-5" aria-hidden="true" /> Ara
+        </a>
+        <a href={site.whatsappHref()} target="_blank" rel="noopener" class="btn btn-whatsapp">
+          <WhatsAppIcon className="h-5 w-5" /> WhatsApp
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header')!;
+  const toggle = document.getElementById('menu-toggle')!;
+  const menu = document.getElementById('mobile-menu')!;
+
+  const onScroll = () => header.setAttribute('data-scrolled', String(window.scrollY > 8));
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const setOpen = (open: boolean) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
+    menu.classList.toggle('hidden', !open);
+  };
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  menu.querySelectorAll('[data-close-menu]').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setOpen(false);
+  });
+</script>
