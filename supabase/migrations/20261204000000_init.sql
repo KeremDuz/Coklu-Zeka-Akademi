@@ -93,7 +93,8 @@ create table if not exists public.google_reviews (
   text text not null default '',
   relative_time text,
   published_at timestamptz,
-  source text not null check (source in ('google_business', 'google_places')),
+  source text not null check (source in ('google_business', 'google_places', 'google_manual')),
+  translated_from text,
   is_hidden boolean not null default false,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()

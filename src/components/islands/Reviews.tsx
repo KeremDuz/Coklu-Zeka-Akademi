@@ -3,48 +3,29 @@ import { ExternalLink, Pause, Play, Star } from 'lucide-react';
 import { GoogleG } from '../BrandIcons';
 import { getSupabase } from '@/lib/supabase';
 import { localHiddenReviews, mode } from '@/lib/store';
+import { manualReviews, manualSummary, mergeReviews } from '@/lib/reviews';
 import type { Review, ReviewsPayload } from '@/lib/types';
 import { site } from '@/config/site';
 
 const PLACE_ID = import.meta.env.PUBLIC_GOOGLE_PLACE_ID as string | undefined;
 
-// Yalnızca `npm run dev` sırasında, API anahtarı yokken tasarımı görmek için. Canlı derlemeye girmez.
-const DEV_SAMPLES: Review[] = import.meta.env.DEV
-  ? Array.from({ length: 6 }).map((_, i) => ({
-      id: `dev-${i}`,
-      author_name: `Örnek Kart ${i + 1}`,
-      author_photo_url: null,
-      author_url: null,
-      rating: 5,
-      text: [
-        'Bu kart yalnızca geliştirme ortamında görünür. Google API anahtarı eklenince burada gerçek yorumlar kayar.',
-        'Yorum metni uzun olduğunda kart beş satırdan sonra kısaltılır, devamı Google bağlantısında okunur.',
-        'Fare kartın üstüne gelince şerit durur; klavyeyle gezinirken de durur.',
-      ][i % 3],
-      relative_time: 'geliştirme',
-      published_at: null,
-      source: 'google_places',
-    }))
-  : [];
-
-function useReducedMotion() {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReduced(mq.matches);
-    const on = () => setReduced(mq.matches);
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
-  }, []);
-  return reduced;
-}
+// İlk çizimde (ve API'ye ulaşılamazsa) elle aktarılan Google yorumları gösterilir
+const INITIAL: ReviewsPayload = {
+  rating: manualSummary.rating,
+  total: manualSummary.total,
+  place_url: null,
+  write_review_url: null,
+  reviews: mergeReviews([]),
+  source: 'none',
+  updated_at: null,
+};
 
 async function fetchFromSupabase(): Promise<ReviewsPayload> {
   const sb = getSupabase()!;
   const [{ data: rows, error }, { data: stats }] = await Promise.all([
     sb
       .from('google_reviews')
-      .select('id,author_name,author_photo_url,author_url,rating,text,relative_time,published_at,source')
+      .select('id,author_name,author_photo_url,author_url,rating,text,relative_time,published_at,source,translated_from')
       .eq('is_hidden', false)
       .order('published_at', { ascending: false, nullsFirst: false }),
     sb.from('site_settings').select('value').eq('key', 'google_review_stats').maybeSingle(),
@@ -109,7 +90,7 @@ function Avatar({ r }: { r: Review }) {
   );
 }
 
-const rtf = typeof Intl !== 'undefined' && 'RelativeTimeFormat' in Intl ? new Intl.RelativeTimeFormat('tr', { numeric: 'auto' }) : null;
+const rtf = typeof Intl !== 'undefined' && 'RelativeTimeFormat' in Intl ? new Intl.RelativeTimeFormat('tr', { numeric: 'always' }) : null;
 const UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
   ['year', 31536000],
   ['month', 2592000],
@@ -139,7 +120,12 @@ function ReviewCard({ r, placeUrl, clone = false }: { r: Review; placeUrl: strin
         <Avatar r={r} />
         <div className="min-w-0 flex-1">
           <p className="truncate font-display text-lg leading-tight font-bold">{r.author_name}</p>
-          {relTime(r) && <p className="text-sm text-muted">{relTime(r)}</p>}
+          {relTime(r) && (
+            <p className="text-sm text-muted">
+              {relTime(r)}
+              {r.translated_from && ` · Google çevirisi (${r.translated_from})`}
+            </p>
+          )}
         </div>
         <GoogleG className="h-6 w-6 shrink-0" title="Google yorumu" />
       </div>
@@ -165,7 +151,7 @@ function MarqueeRow({ reviews, reverse, paused, placeUrl }: { reviews: Review[];
   // Az yorum varsa şerit boş kalmasın diye liste çoğaltılır
   const repeat = Math.max(1, Math.ceil(8 / reviews.length));
   const base = Array.from({ length: repeat }).flatMap(() => reviews);
-  const duration = Math.max(30, base.length * 7);
+  const duration = Math.max(40, base.length * 9);
   return (
     <div
       className="marquee relative overflow-hidden py-3 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
@@ -185,23 +171,35 @@ function MarqueeRow({ reviews, reverse, paused, placeUrl }: { reviews: Review[];
 }
 
 export default function Reviews() {
-  const [data, setData] = useState<ReviewsPayload | null>(null);
-  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [data, setData] = useState<ReviewsPayload>(INITIAL);
   const [paused, setPaused] = useState(false);
-  const reduced = useReducedMotion();
 
   const load = useCallback(async () => {
     try {
-      const payload = mode === 'supabase' ? await fetchFromSupabase() : await fetchFromWorker();
-      if (mode === 'demo') {
-        const hidden = new Set(localHiddenReviews());
-        payload.reviews = payload.reviews.filter((r) => !hidden.has(r.id));
+      if (mode === 'supabase') {
+        const payload = await fetchFromSupabase();
+        // Elle aktarılan yorumlar veritabanına yüklendiyse (seed.sql) gizleme ayarı oradan gelir
+        const seeded = payload.reviews.some((r) => r.source === 'google_manual');
+        payload.reviews = mergeReviews(payload.reviews, seeded ? [] : manualReviews);
+        setData({ ...payload, rating: payload.rating ?? manualSummary.rating, total: payload.total ?? manualSummary.total });
+        return;
       }
-      setData(payload);
-      setStatus('ready');
+      let payload: ReviewsPayload = INITIAL;
+      try {
+        const api = await fetchFromWorker();
+        payload = {
+          ...api,
+          rating: api.rating ?? manualSummary.rating,
+          total: api.total ?? manualSummary.total,
+          reviews: mergeReviews(api.reviews),
+        };
+      } catch (err) {
+        console.warn('Google yorumları API’den alınamadı, kayıtlı yorumlar gösteriliyor', err);
+      }
+      const hidden = new Set(localHiddenReviews());
+      setData({ ...payload, reviews: payload.reviews.filter((r) => !hidden.has(r.id)) });
     } catch (err) {
       console.warn('Yorumlar alınamadı', err);
-      setStatus('error');
     }
   }, []);
 
@@ -224,14 +222,14 @@ export default function Reviews() {
     };
   }, [load]);
 
-  const reviews = useMemo(() => {
-    const list = data?.reviews ?? [];
-    return list.length ? list : DEV_SAMPLES;
-  }, [data]);
-
-  const placeUrl = data?.place_url || site.mapsUrl;
-  const writeUrl = data?.write_review_url || site.reviewUrl(PLACE_ID);
-  const rows = reviews.length >= 8 ? [reviews.filter((_, i) => i % 2 === 0), reviews.filter((_, i) => i % 2 === 1)] : [reviews];
+  const reviews = data.reviews;
+  const placeUrl = data.place_url || site.mapsUrl;
+  const writeUrl = data.write_review_url || site.reviewUrl(PLACE_ID);
+  // 8+ yorumda iki şerit: biri sola, biri sağa kayar
+  const rows = useMemo(
+    () => (reviews.length >= 8 ? [reviews.filter((_, i) => i % 2 === 0), reviews.filter((_, i) => i % 2 === 1)] : [reviews]),
+    [reviews],
+  );
 
   return (
     <div>
@@ -239,7 +237,7 @@ export default function Reviews() {
         <div className="sticker inline-flex items-center gap-5 self-start !rounded-[1.75rem] px-6 py-5">
           <GoogleG className="h-12 w-12" />
           <div>
-            {data?.rating ? (
+            {data.rating ? (
               <>
                 <p className="flex items-baseline gap-2">
                   <span className="font-display text-5xl leading-none font-extrabold">
@@ -261,7 +259,7 @@ export default function Reviews() {
         </div>
 
         <div className="flex flex-wrap gap-3">
-          {!reduced && reviews.length > 0 && (
+          {reviews.length > 0 && (
             <button
               type="button"
               onClick={() => setPaused((p) => !p)}
@@ -282,16 +280,8 @@ export default function Reviews() {
         </div>
       </div>
 
-      <div className="mt-10" aria-live="polite" aria-busy={status === 'loading'}>
-        {status === 'loading' && (
-          <ul className="flex gap-5 overflow-hidden px-4 py-3" aria-label="Yorumlar yükleniyor">
-            {Array.from({ length: 4 }).map((_, i) => (
-              <li key={i} className="h-56 w-[18.5rem] shrink-0 animate-pulse rounded-3xl border-2 border-ink/20 bg-paper/70 sm:w-[22rem]" />
-            ))}
-          </ul>
-        )}
-
-        {status !== 'loading' && reviews.length === 0 && (
+      <div className="mt-10" aria-live="polite">
+        {reviews.length === 0 && (
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="sticker flex flex-col items-start gap-3 p-8 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-lg font-semibold">Yorumlarımızı Google Haritalar sayfamızda okuyabilirsiniz.</p>
@@ -302,15 +292,7 @@ export default function Reviews() {
           </div>
         )}
 
-        {status !== 'loading' && reviews.length > 0 && reduced && (
-          <ul className="no-scrollbar flex snap-x gap-5 overflow-x-auto px-4 py-3 sm:px-6 lg:px-8" aria-label="Google yorumları">
-            {reviews.map((r) => (
-              <ReviewCard key={r.id} r={r} placeUrl={placeUrl} />
-            ))}
-          </ul>
-        )}
-
-        {status !== 'loading' && reviews.length > 0 && !reduced && (
+        {reviews.length > 0 && (
           <div className="grid gap-2" aria-label="Google yorumları" role="region">
             {rows.map((row, i) => (
               <MarqueeRow key={i} reviews={row} reverse={i === 1} paused={paused} placeUrl={placeUrl} />

@@ -24,7 +24,8 @@ export interface ReviewRow {
   text: string;
   relative_time: string | null;
   published_at: string | null;
-  source: Exclude<Provider, 'none'>;
+  source: Exclude<Provider, 'none'> | 'google_manual';
+  translated_from?: string | null;
 }
 
 export interface ReviewsResult {
@@ -218,6 +219,14 @@ export async function syncReviews(env: Env): Promise<number> {
     });
   }
 
+  // Elle aktarılan yorumun API sürümü geldiyse elle aktarılanı sil (aynı yazar = aynı yorum)
+  const authors = [...new Set(result.reviews.map((r) => `"${r.author_name.replace(/["\\]/g, '')}"`))];
+  if (authors.length) {
+    await rest(env, `google_reviews?source=eq.google_manual&author_name=in.(${encodeURIComponent(authors.join(','))})`, {
+      method: 'DELETE',
+    });
+  }
+
   // Business Profile tam listeyi verdiği için Google'da silinen yorumları burada da siler
   if (result.source === 'google_business') {
     const ids = result.reviews.map((r) => `"${r.id.replace(/"/g, '')}"`).join(',');
@@ -240,7 +249,7 @@ const MEMO_TTL = 6 * 60 * 60 * 1000;
 export async function reviewsForPublic(env: Env): Promise<ReviewsResult> {
   if (supabaseReady(env)) {
     const [rowsRes, statsRes] = await Promise.all([
-      rest(env, 'google_reviews?select=id,author_name,author_photo_url,author_url,rating,text,relative_time,published_at,source&is_hidden=eq.false&order=published_at.desc.nullslast'),
+      rest(env, 'google_reviews?select=id,author_name,author_photo_url,author_url,rating,text,relative_time,published_at,source,translated_from&is_hidden=eq.false&order=published_at.desc.nullslast'),
       rest(env, 'site_settings?select=value&key=eq.google_review_stats'),
     ]);
     const reviews = (await rowsRes.json()) as ReviewRow[];

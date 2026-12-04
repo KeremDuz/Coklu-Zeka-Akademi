@@ -83,6 +83,11 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+    /* Yorum şeridi istek üzerine her durumda kayar; Durdur butonu ve üstüne gelince durma var */
+    .marquee > ul {
+      animation-duration: var(--marquee-duration, 60s) !important;
+      animation-iteration-count: infinite !important;
+    }
   }
 }
 

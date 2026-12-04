@@ -3,6 +3,7 @@ import { Eye, EyeOff, RefreshCw, Star } from 'lucide-react';
 import { GoogleG } from '../BrandIcons';
 import { getSupabase } from '@/lib/supabase';
 import { localHiddenReviews, mode, setReviewHidden } from '@/lib/store';
+import { manualSummary, mergeReviews } from '@/lib/reviews';
 import type { Review, ReviewsPayload } from '@/lib/types';
 import { Empty, fmtDate, useToast } from './ui';
 
@@ -26,11 +27,16 @@ export default function ReviewsAdmin() {
         setRows((data ?? []) as Row[]);
         setStats((s?.value ?? {}) as Partial<ReviewsPayload>);
       } else {
-        const res = await fetch('/api/reviews');
-        const payload = (await res.json()) as ReviewsPayload;
+        let payload: Partial<ReviewsPayload> = { ...manualSummary, reviews: [] };
+        try {
+          const res = await fetch('/api/reviews');
+          if (res.ok) payload = (await res.json()) as ReviewsPayload;
+        } catch {
+          // API yoksa yalnızca elle aktarılan yorumlar listelenir
+        }
         const hidden = new Set(localHiddenReviews());
-        setRows(payload.reviews.map((r) => ({ ...r, is_hidden: hidden.has(r.id) })));
-        setStats(payload);
+        setRows(mergeReviews(payload.reviews ?? []).map((r) => ({ ...r, is_hidden: hidden.has(r.id) })));
+        setStats({ ...payload, rating: payload.rating ?? manualSummary.rating, total: payload.total ?? manualSummary.total });
       }
     } catch (err) {
       setRows([]);

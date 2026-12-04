@@ -35,7 +35,10 @@ export interface Review {
   text: string;
   relative_time: string | null;
   published_at: string | null;
-  source: 'google_business' | 'google_places';
+  /** google_manual: Google Haritalar'dan elle aktarılan yorum (src/data/google-reviews.json) */
+  source: 'google_business' | 'google_places' | 'google_manual';
+  /** Google'ın çevirdiği yorumlarda özgün dil, ör. "Rusça" */
+  translated_from?: string | null;
   is_hidden?: boolean;
 }
 

@@ -110,22 +110,48 @@ export async function handleContact(request: Request, env: Env): Promise<Respons
       </div>`;
     const text = [...rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`), '', msg.message].join('\n');
 
-    tasks.push(
-      fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
-        body: JSON.stringify({
-          from: env.CONTACT_FROM_EMAIL || 'Çoklu Zeka Akademi <onboarding@resend.dev>',
-          to: env.CONTACT_TO_EMAIL!.split(',').map((s) => s.trim()).filter(Boolean),
-          subject: `Yeni bilgi talebi: ${msg.name}${msg.grade ? ` (${msg.grade})` : ''}`,
-          html,
-          text,
-          ...(msg.email ? { reply_to: msg.email } : {}),
-        }),
-      }).then(async (r) => {
-        if (!r.ok) throw new Error(`Resend ${r.status}: ${(await r.text()).slice(0, 300)}`);
-      }),
+    // Aynı form iki kez gönderilirse (çift tıklama, yeniden deneme) Resend 24 saat içinde tek e-posta yollar
+    const digest = await crypto.subtle.digest(
+      'SHA-256',
+      new TextEncoder().encode([msg.name, msg.phone, msg.grade, msg.program, msg.message].join('|')),
     );
+    const idempotencyKey = `contact-${[...new Uint8Array(digest)].slice(0, 16).map((b) => b.toString(16).padStart(2, '0')).join('')}`;
+
+    const payload = JSON.stringify({
+      from: env.CONTACT_FROM_EMAIL || 'Çoklu Zeka Akademi <onboarding@resend.dev>',
+      to: env.CONTACT_TO_EMAIL!.split(',').map((s) => s.trim()).filter(Boolean),
+      subject: `Yeni bilgi talebi: ${msg.name}${msg.grade ? ` (${msg.grade})` : ''}`,
+      html,
+      text,
+      ...(msg.email ? { reply_to: msg.email } : {}),
+    });
+
+    const send = async () => {
+      for (let attempt = 1; ; attempt++) {
+        const r = await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            authorization: `Bearer ${env.RESEND_API_KEY}`,
+            'content-type': 'application/json',
+            'idempotency-key': idempotencyKey,
+          },
+          body: payload,
+        });
+        if (r.ok) {
+          const { id } = (await r.json()) as { id?: string };
+          console.log(`[contact] Resend e-posta gönderildi: ${id}`);
+          return;
+        }
+        // Ağ yoğunluğu (429) ve sunucu hatalarında (5xx) bir kez daha dene; diğer 4xx hataları kalıcıdır
+        if (attempt < 2 && (r.status === 429 || r.status >= 500)) {
+          const wait = Math.min(Number(r.headers.get('retry-after') ?? 1) * 1000, 2000);
+          await new Promise((res) => setTimeout(res, wait));
+          continue;
+        }
+        throw new Error(`Resend ${r.status}: ${(await r.text()).slice(0, 300)}`);
+      }
+    };
+    tasks.push(send());
   }
 
   const results = await Promise.allSettled(tasks);
