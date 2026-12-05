@@ -33,7 +33,7 @@
   // `wrangler secret put` ile eklenir (README'ye bakın).
   "vars": {
     "SITE_NAME": "Çoklu Zeka Akademi",
-    "CONTACT_FROM_EMAIL": "Çoklu Zeka Akademi <onboarding@resend.dev>",
+    "CONTACT_FROM_EMAIL": "Çoklu Zeka Akademi <form@cokluzekaakademi.com.tr>",
     "SUPABASE_URL": "https://hsjisbnsoraignbqfvjp.supabase.co",
     "GOOGLE_PLACE_ID": "",
     "GOOGLE_PLACE_QUERY": "Çoklu Zeka Akademi, Atatürk Blv., Konyaaltı, Antalya",

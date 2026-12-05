@@ -118,7 +118,7 @@ export async function handleContact(request: Request, env: Env): Promise<Respons
     const idempotencyKey = `contact-${[...new Uint8Array(digest)].slice(0, 16).map((b) => b.toString(16).padStart(2, '0')).join('')}`;
 
     const payload = JSON.stringify({
-      from: env.CONTACT_FROM_EMAIL || 'Çoklu Zeka Akademi <onboarding@resend.dev>',
+      from: env.CONTACT_FROM_EMAIL || 'Çoklu Zeka Akademi <form@cokluzekaakademi.com.tr>',
       to: env.CONTACT_TO_EMAIL!.split(',').map((s) => s.trim()).filter(Boolean),
       subject: `Yeni bilgi talebi: ${msg.name}${msg.grade ? ` (${msg.grade})` : ''}`,
       html,
