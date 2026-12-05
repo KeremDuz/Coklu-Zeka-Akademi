@@ -23,20 +23,7 @@ function GoogleTabIcon(props: { className?: string }) {
 }
 
 function Mark() {
-  return (
-    <svg viewBox="0 0 70 64" className="h-9 w-10" aria-hidden="true">
-      <g stroke="#FFF8EC" strokeWidth="2.2" strokeLinejoin="round">
-        <rect x="4" y="12" width="25" height="25" rx="6" fill="#14213D" />
-        <rect x="29" y="12" width="25" height="25" rx="6" fill="#1F4FD1" />
-        <rect x="4" y="37" width="25" height="25" rx="6" fill="#E8483A" />
-        <rect x="29" y="37" width="25" height="25" rx="6" fill="#FFC83D" />
-        <circle cx="29" cy="24.5" r="5.5" fill="#14213D" />
-        <circle cx="41.5" cy="37" r="5.5" fill="#1F4FD1" />
-        <circle cx="16.5" cy="37" r="5.5" fill="#E8483A" />
-        <circle cx="29" cy="49.5" r="5.5" fill="#FFC83D" />
-      </g>
-    </svg>
-  );
+  return <img src="/images/logo/logo-isaret.webp" alt="" width={40} height={42} className="h-10 w-auto" />;
 }
 
 /* ───────── Giriş ───────── */

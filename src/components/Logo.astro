@@ -1,43 +1,14 @@
 ---
-import LogoMark from './LogoMark.astro';
-
-// Gerçek logo dosyası gelince public/images/ altına koyup yolunu buraya yazın,
-// ör. '/images/logo.png'. Boş bırakılırsa geçici yapboz işareti + yazı gösterilir.
-const LOGO_SRC: string | null = null;
-
+// Kurumun logosu (yatay yerleşim). Kaynak: public/images/logo/cokluzeka-logo-orijinal.jpg
+// Koyu zeminde `invert` ile beyaz yazılı sürüm kullanılır.
 interface Props {
   class?: string;
   invert?: boolean;
 }
 const { class: cls = '', invert = false } = Astro.props;
+const src = invert ? '/images/logo/logo-yatay-beyaz.webp' : '/images/logo/logo-yatay.webp';
 ---
 
-<a href="/" class:list={['group inline-flex items-center gap-2.5 rounded-xl', cls]} aria-label="Çoklu Zeka Akademi ana sayfa">
-  {
-    LOGO_SRC ? (
-      <img src={LOGO_SRC} alt="Çoklu Zeka Akademi" class="h-12 w-auto" width="160" height="48" />
-    ) : (
-      <>
-        <LogoMark class="h-11 w-12 shrink-0 transition-transform duration-300 group-hover:-rotate-6" />
-        <span class="flex flex-col leading-none">
-          <span
-            class:list={[
-              'font-display text-[1.35rem] font-extrabold tracking-tight whitespace-nowrap',
-              invert ? 'text-white' : 'text-ink',
-            ]}
-          >
-            ÇOKLU ZEKA
-          </span>
-          <span
-            class:list={[
-              'mt-0.5 font-display text-[0.8rem] font-bold tracking-[0.42em]',
-              invert ? 'text-white/75' : 'text-muted',
-            ]}
-          >
-            AKADEMİ
-          </span>
-        </span>
-      </>
-    )
-  }
+<a href="/" class:list={['inline-flex shrink-0 items-center rounded-xl', cls]} aria-label="Çoklu Zeka Akademi ana sayfa">
+  <img src={src} alt="Çoklu Zeka Akademi" width="873" height="240" class="h-12 w-auto sm:h-14" decoding="async" />
 </a>

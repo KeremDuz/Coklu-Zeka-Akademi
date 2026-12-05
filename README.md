@@ -92,7 +92,7 @@ Alan adı bağlanınca `astro.config.mjs` (SITE_URL) ve `public/robots.txt` içi
 
 ## Sonra yapılacaklar
 
-- **Logo:** dosyayı `public/images/` altına koyup `src/components/Logo.astro` içindeki `LOGO_SRC`'yi doldurun.
+- **Logo:** `public/images/logo/` altında. Logo değişirse orijinal görseli oraya koyup sürümleri (yatay, beyaz, işaret, ikonlar, og.jpg) yeniden üretin.
 - **Öğretmenler:** kadrodaki isim ve fotoğraflar geçicidir; `/yonetim` → Eğitim Kadrosu'ndan değiştirin.
 - **KVKK metni:** `src/pages/kvkk.astro` taslaktır, yayından önce hukuki kontrol gerekir.
 - **İlkokul programı:** `src/components/Programs.astro` içindeki 1–4. sınıf kartının içeriğini kurumla teyit edin.
