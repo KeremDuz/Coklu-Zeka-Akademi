@@ -76,6 +76,20 @@ Akış: Google → Worker (cron her 15 dk ya da webhook) → Supabase `google_re
 
 ### 4. Cloudflare'e yayınlama
 
+**Otomatik:** `main` dalına her push'ta `.github/workflows/deploy.yml` siteyi derleyip Cloudflare'e yükler.
+GitHub → repo → Settings → Secrets and variables → Actions altında şunlar tanımlı olmalı:
+
+| Tür | Ad | Değer |
+|---|---|---|
+| Secret | `CLOUDFLARE_API_TOKEN` | `.env.deploy` dosyasındaki token |
+| Secret | `CLOUDFLARE_ACCOUNT_ID` | `.env.deploy` dosyasındaki hesap numarası |
+| Variable | `PUBLIC_SUPABASE_URL` | Supabase proje adresi |
+| Variable | `PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase publishable key |
+
+Supabase değişkenleri eksikse workflow yayın yapmadan durur (site demo modunda yayına çıkmasın diye).
+
+**Elle:**
+
 ```bash
 npx wrangler login
 # Astro derlemesi için (tarayıcıya gömülür):
